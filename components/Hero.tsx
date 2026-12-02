@@ -33,10 +33,10 @@ export function Hero({ downloads = 20 }: HeroProps) {
     os: "windows",
     label: "Download for Windows",
     ext: "Windows 10 / 11 (64-bit)",
-    filename: "Acctx-Windows-2.1.2-Setup.exe",
-    badge: "v2.1.2 (139 MB)",
+    filename: "Acctx-Windows-2.1.3-Setup.exe",
+    badge: "v2.1.3 (139 MB)",
     available: true,
-    downloadUrl: "https://github.com/RishiBose961/Acctx-Web/releases/download/Acctx212/Acctx-Windows-2.1.2-Setup.exe",
+    downloadUrl: "https://github.com/RishiBose961/Acctx-Web/releases/download/Acctx213/Acctx-Windows-2.1.3-Setup.exe",
   });
   const [dropdownOpen, setDropdownOpen] = useState(false);
 
@@ -57,30 +57,30 @@ export function Hero({ downloads = 20 }: HeroProps) {
         os: "windows",
         label: "Download for Windows",
         ext: "Windows 10 / 11 (64-bit)",
-        filename: "Acctx-Windows-2.1.2-Setup.exe",
-        badge: "v2.1.2 (139 MB)",
+        filename: "Acctx-Windows-2.1.3-Setup.exe",
+        badge: "v2.1.3 (139 MB)",
         available: true,
-        downloadUrl: "https://github.com/RishiBose961/Acctx-Web/releases/download/Acctx212/Acctx-Windows-2.1.2-Setup.exe",
+        downloadUrl: "https://github.com/RishiBose961/Acctx-Web/releases/download/Acctx213/Acctx-Windows-2.1.3-Setup.exe",
       });
     } else if (os === "mac") {
       setPlatform({
         os: "mac",
         label: "Download for macOS",
         ext: "macOS 12+ (Apple Silicon & Intel)",
-        filename: "Acctx-Mac-2.1.2-Installer.dmg",
-        badge: "v2.1.2 (177 MB)",
+        filename: "Acctx-Mac-2.1.3-Installer.dmg",
+        badge: "v2.1.3 (177 MB)",
         available: true,
-        downloadUrl: "https://github.com/RishiBose961/Acctx-Web/releases/download/Acctx212/Acctx-Mac-2.1.2-Installer.dmg",
+        downloadUrl: "https://github.com/RishiBose961/Acctx-Web/releases/download/Acctx213/Acctx-Mac-2.1.3-Installer.dmg",
       });
     } else {
       setPlatform({
         os: "linux",
         label: "Download for Linux",
         ext: "Ubuntu, Debian, Fedora, Arch",
-        filename: "Acctx-Linux-2.1.2.AppImage",
-        badge: "v2.1.2 (194 MB)",
+        filename: "Acctx-Linux-2.1.3.AppImage",
+        badge: "v2.1.3 (194 MB)",
         available: true,
-        downloadUrl: "https://github.com/RishiBose961/Acctx-Web/releases/download/Acctx212/Acctx-Linux-2.1.2.AppImage",
+        downloadUrl: "https://github.com/RishiBose961/Acctx-Web/releases/download/Acctx213/Acctx-Linux-2.1.3.AppImage",
       });
     }
     setDropdownOpen(false);
@@ -99,7 +99,7 @@ export function Hero({ downloads = 20 }: HeroProps) {
         <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-1.5 text-xs font-medium text-emerald-400 backdrop-blur-md mb-8 transition-all hover:bg-emerald-500/15 hover:border-emerald-500/40">
           <span className="flex h-2 w-2 rounded-full bg-emerald-400 animate-ping" />
           <SparklesIcon size={14} />
-          <span>🚀 Acctx v2.1.2 Now Available for Windows, macOS & Linux</span>
+          <span>🚀 Acctx v2.1.3 Now Available for Windows, macOS & Linux</span>
           <span className="text-emerald-300/40">•</span>
           <span className="text-zinc-300">100% Offline & Free</span>
         </div>
