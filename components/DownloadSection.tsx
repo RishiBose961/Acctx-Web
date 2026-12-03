@@ -12,43 +12,43 @@ import {
 const platforms = [
   {
     name: "Windows",
-    version: "v2.1.3 (Latest)",
+    version: "v2.1.4 (Latest)",
     req: "Windows 10 / 11 (64-bit)",
     format: "Setup Installer (.exe)",
     size: "139 MB",
     icon: WindowsIcon,
     featured: true,
     available: true,
-    downloadUrl: "https://github.com/RishiBose961/Acctx-Web/releases/download/Acctx213/Acctx-Windows-2.1.3-Setup.exe",
-    releaseUrl: "https://github.com/RishiBose961/Acctx-Web/releases/tag/Acctx213",
+    downloadUrl: "https://github.com/RishiBose961/Acctx-Web/releases/download/Acctx214/Acctx-Windows-2.1.4-Setup.exe",
+    releaseUrl: "https://github.com/RishiBose961/Acctx-Web/releases/tag/Acctx214",
     btnLabel: "Download for Windows (.exe)",
     altBtn: "View Release Notes & Checksum",
   },
   {
     name: "macOS",
-    version: "v2.1.3 (Latest)",
+    version: "v2.1.4 (Latest)",
     req: "macOS 12+ (Apple Silicon & Intel)",
     format: "Disk Image (.dmg)",
     size: "177 MB",
     icon: AppleIcon,
     featured: false,
     available: true,
-    downloadUrl: "https://github.com/RishiBose961/Acctx-Web/releases/download/Acctx213/Acctx-Mac-2.1.3-Installer.dmg",
-    releaseUrl: "https://github.com/RishiBose961/Acctx-Web/releases/tag/Acctx213",
+    downloadUrl: "https://github.com/RishiBose961/Acctx-Web/releases/download/Acctx214/Acctx-Mac-2.1.4-Installer.dmg",
+    releaseUrl: "https://github.com/RishiBose961/Acctx-Web/releases/tag/Acctx214",
     btnLabel: "Download for macOS (.dmg)",
     altBtn: "View Release Notes & Checksum",
   },
   {
     name: "Linux",
-    version: "v2.1.3 (Latest)",
+    version: "v2.1.4 (Latest)",
     req: "Ubuntu, Debian, Fedora, Arch",
     format: "Standalone (.AppImage)",
     size: "194 MB",
     icon: LinuxIcon,
     featured: false,
     available: true,
-    downloadUrl: "https://github.com/RishiBose961/Acctx-Web/releases/download/Acctx213/Acctx-Linux-2.1.3.AppImage",
-    releaseUrl: "https://github.com/RishiBose961/Acctx-Web/releases/tag/Acctx213",
+    downloadUrl: "https://github.com/RishiBose961/Acctx-Web/releases/download/Acctx214/Acctx-Linux-2.1.4.AppImage",
+    releaseUrl: "https://github.com/RishiBose961/Acctx-Web/releases/tag/Acctx214",
     btnLabel: "Download for Linux (.AppImage)",
     altBtn: "View Release Notes & Checksum",
   },
@@ -76,7 +76,7 @@ export function DownloadSection({ downloads = 20 }: DownloadSectionProps) {
             Download Acctx for Your Desktop
           </h2>
           <p className="mt-4 text-base text-zinc-400">
-            Free forever, open-source, and offline. Windows, macOS, and Linux v2.1.3 are available now.
+            Free forever, open-source, and offline. Windows, macOS, and Linux v2.1.4 are available now.
           </p>
         </div>
 
