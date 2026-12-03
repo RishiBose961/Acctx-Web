@@ -28,4 +28,8 @@ export const faqs: FAQItem[] = [
     q: "Which operating systems are supported?",
     a: "Acctx v2.1.4 is officially released and available for Windows 10 & 11 (64-bit), macOS (Apple Silicon & Intel), and Linux (.AppImage). All desktop platforms are fully supported with 100% offline security.",
   },
+  {
+    q: "How can I recover my Master PIN if I forget it?",
+    a: "You can use AcctxM (v1.0.1 for Android), our official mobile companion app for offline PIN recovery. Pair it with your Acctx Desktop vault via QR code to generate offline TOTP recovery codes—no cloud accounts or internet connection required.",
+  },
 ];
