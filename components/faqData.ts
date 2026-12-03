@@ -26,6 +26,6 @@ export const faqs: FAQItem[] = [
   },
   {
     q: "Which operating systems are supported?",
-    a: "Acctx v2.1.3 is officially released and available for Windows 10 & 11 (64-bit), macOS (Apple Silicon & Intel), and Linux (.AppImage). All desktop platforms are fully supported with 100% offline security.",
+    a: "Acctx v2.1.4 is officially released and available for Windows 10 & 11 (64-bit), macOS (Apple Silicon & Intel), and Linux (.AppImage). All desktop platforms are fully supported with 100% offline security.",
   },
 ];
