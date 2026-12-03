@@ -30,6 +30,10 @@ export const faqs: FAQItem[] = [
   },
   {
     q: "How can I recover my Master PIN if I forget it?",
-    a: "You can use AcctxM (v1.0.1 for Android), our official mobile companion app for offline PIN recovery. Pair it with your Acctx Desktop vault via QR code to generate offline TOTP recovery codes—no cloud accounts or internet connection required.",
+    a: "You can recover your Master PIN using AcctxM (v1.0.1 for Android), our official mobile companion app built specifically for offline PIN recovery. Simply pair your Acctx Desktop vault with AcctxM by scanning its pairing QR code or entering the pairing key manually, and AcctxM will generate time-based (RFC 6238 TOTP) recovery codes locally on your phone.",
+  },
+  {
+    q: "Does AcctxM require internet, cloud accounts, or single-vault limits?",
+    a: "No. Just like Acctx Desktop, AcctxM works 100% offline with zero internet requests, cloud sync, or email resets. All paired vaults are stored locally on your Android device, and you can pair and manage multiple Acctx Desktop vaults from a single phone.",
   },
 ];
