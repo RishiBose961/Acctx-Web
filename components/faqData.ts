@@ -28,4 +28,12 @@ export const faqs: FAQItem[] = [
     q: "Which operating systems are supported?",
     a: "Acctx v2.1.4 is officially released and available for Windows 10 & 11 (64-bit), macOS (Apple Silicon & Intel), and Linux (.AppImage). All desktop platforms are fully supported with 100% offline security.",
   },
+  {
+    q: "How can I recover my Master PIN if I forget it?",
+    a: "You can recover your Master PIN using AcctxM (v1.0.1 for Android), our official mobile companion app built specifically for offline PIN recovery. Simply pair your Acctx Desktop vault with AcctxM by scanning its pairing QR code or entering the pairing key manually, and AcctxM will generate time-based (RFC 6238 TOTP) recovery codes locally on your phone.",
+  },
+  {
+    q: "Does AcctxM require internet, cloud accounts, or single-vault limits?",
+    a: "No. Just like Acctx Desktop, AcctxM works 100% offline with zero internet requests, cloud sync, or email resets. All paired vaults are stored locally on your Android device, and you can pair and manage multiple Acctx Desktop vaults from a single phone.",
+  },
 ];

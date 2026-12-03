@@ -6,6 +6,7 @@ import {
   LinuxIcon,
   LockIcon,
   ShieldIcon,
+  SmartphoneIcon,
   WindowsIcon,
 } from "./icons";
 
@@ -165,6 +166,87 @@ export function DownloadSection({ downloads = 20 }: DownloadSectionProps) {
               </div>
             );
           })}
+        </div>
+
+        {/* Mobile Companion App for PIN Recovery */}
+        <div className="mt-12 rounded-2xl border border-emerald-500/25 bg-gradient-to-r from-[#121922] via-[#101620] to-[#0e111a] p-7 sm:p-8 shadow-xl shadow-emerald-500/5">
+          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+            <div className="flex items-start gap-4">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400">
+                <SmartphoneIcon size={24} />
+              </div>
+              <div>
+                <div className="flex flex-wrap items-center gap-2 mb-1.5">
+                  <span className="rounded-full bg-emerald-500 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-black">
+                    Mobile Companion
+                  </span>
+                  <span className="rounded bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 text-xs font-mono font-bold text-emerald-400">
+                    v1.0.1 (Latest)
+                  </span>
+                  <span className="text-xs text-zinc-400">Android (.apk)</span>
+                </div>
+                <h3 className="text-xl font-bold text-white">
+                  AcctxM — Offline PIN Recovery
+                </h3>
+                <p className="mt-1.5 text-sm text-zinc-300 max-w-2xl leading-relaxed">
+                  AcctxM is the official Android companion app built exclusively for recovering a forgotten Acctx Desktop Master PIN. Because Acctx never stores your PIN or vault data in the cloud, AcctxM acts as your personal offline authenticator—pairing with your desktop vault once so you can regain access anytime without internet, accounts, or email resets.
+                </p>
+
+                <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl">
+                  <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-3">
+                    <div className="text-xs font-semibold text-emerald-400">1. QR or Key Pairing</div>
+                    <p className="mt-1 text-[11px] leading-relaxed text-zinc-400">
+                      Scan your desktop vault&apos;s pairing QR code with your camera or enter the pairing key manually.
+                    </p>
+                  </div>
+                  <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-3">
+                    <div className="text-xs font-semibold text-emerald-400">2. Multi-Vault Ready</div>
+                    <p className="mt-1 text-[11px] leading-relaxed text-zinc-400">
+                      Keep one or multiple paired desktop vaults saved locally on your phone for instant access.
+                    </p>
+                  </div>
+                  <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-3">
+                    <div className="text-xs font-semibold text-emerald-400">3. Offline TOTP Codes</div>
+                    <p className="mt-1 text-[11px] leading-relaxed text-zinc-400">
+                      Generates time-based recovery codes completely offline using local cryptographic verification.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-zinc-400">
+                  <span>
+                    Package: <strong className="text-zinc-200 font-medium">Android Installer (.apk)</strong>
+                  </span>
+                  <span>
+                    File Size: <strong className="text-zinc-200 font-mono">118 MB</strong>
+                  </span>
+                  <span>
+                    Security: <strong className="text-emerald-400 font-medium">100% Offline TOTP</strong>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div className="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end gap-2.5 shrink-0">
+              <a
+                href="https://github.com/RishiBose961/Acctx-Mobile/releases/download/Acctxm101/application-72b161e5-8ea1-471b-b02a-1ed17371222a.apk"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2 rounded-xl px-6 py-3 text-xs font-bold transition-all bg-emerald-500 text-black hover:bg-emerald-400 hover:shadow-lg hover:shadow-emerald-500/25 active:scale-95"
+              >
+                <DownloadIcon size={14} className="stroke-[2.5]" />
+                <span>Download AcctxM (.apk)</span>
+              </a>
+              <a
+                href="https://github.com/RishiBose961/Acctx-Mobile/releases/tag/Acctxm101"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-center text-[11px] text-zinc-400 transition-colors hover:text-zinc-200"
+              >
+                View Release Notes & Details
+              </a>
+            </div>
+          </div>
         </div>
 
       </div>
