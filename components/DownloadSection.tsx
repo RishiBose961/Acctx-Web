@@ -188,10 +188,32 @@ export function DownloadSection({ downloads = 20 }: DownloadSectionProps) {
                 <h3 className="text-xl font-bold text-white">
                   AcctxM — Offline PIN Recovery
                 </h3>
-                <p className="mt-1.5 text-sm text-zinc-400 max-w-2xl">
-                  Forgot your Acctx Desktop Master PIN? Pair AcctxM once via QR code to generate offline TOTP recovery codes on your Android device—zero internet or cloud accounts required.
+                <p className="mt-1.5 text-sm text-zinc-300 max-w-2xl leading-relaxed">
+                  AcctxM is the official Android companion app built exclusively for recovering a forgotten Acctx Desktop Master PIN. Because Acctx never stores your PIN or vault data in the cloud, AcctxM acts as your personal offline authenticator—pairing with your desktop vault once so you can regain access anytime without internet, accounts, or email resets.
                 </p>
-                <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-zinc-400">
+
+                <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl">
+                  <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-3">
+                    <div className="text-xs font-semibold text-emerald-400">1. QR or Key Pairing</div>
+                    <p className="mt-1 text-[11px] leading-relaxed text-zinc-400">
+                      Scan your desktop vault&apos;s pairing QR code with your camera or enter the pairing key manually.
+                    </p>
+                  </div>
+                  <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-3">
+                    <div className="text-xs font-semibold text-emerald-400">2. Multi-Vault Ready</div>
+                    <p className="mt-1 text-[11px] leading-relaxed text-zinc-400">
+                      Keep one or multiple paired desktop vaults saved locally on your phone for instant access.
+                    </p>
+                  </div>
+                  <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-3">
+                    <div className="text-xs font-semibold text-emerald-400">3. Offline TOTP Codes</div>
+                    <p className="mt-1 text-[11px] leading-relaxed text-zinc-400">
+                      Generates time-based recovery codes completely offline using local cryptographic verification.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-zinc-400">
                   <span>
                     Package: <strong className="text-zinc-200 font-medium">Android Installer (.apk)</strong>
                   </span>
