@@ -307,7 +307,14 @@ export function Features() {
                 key={currentStep.num}
                 className="bg-fade-in rounded-2xl border border-[#223349] bg-gradient-to-br from-[#162436] via-[#121E2D] to-[#0E1724] p-6 shadow-xl relative overflow-hidden"
               >
-                <div className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-[#C8795A]/15 blur-2xl" />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0"
+                  style={{
+                    background:
+                      "radial-gradient(circle 220px at 100% 0%, rgba(200, 121, 90, 0.16), transparent 72%)",
+                  }}
+                />
                 <div className="flex items-center justify-between border-b border-[#223349] pb-4">
                   <span className="font-mono text-xs font-bold text-[#E09A7E]">
                     STEP {currentStep.num} / 03

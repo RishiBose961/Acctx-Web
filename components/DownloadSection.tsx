@@ -99,10 +99,15 @@ export function DownloadSection({ downloads = 20 }: DownloadSectionProps) {
 
   return (
     <section ref={sectionRef} id="download" className="relative py-20 sm:py-28 overflow-hidden bg-[#091019]">
-      {/* Background Glow */}
-      <div className="pointer-events-none absolute inset-0 -z-10 flex items-center justify-center">
-        <div className="h-[500px] w-[700px] rounded-full bg-[#C8795A]/12 blur-[150px]" />
-      </div>
+      {/* Background Glow (zero CSS blur pass) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10"
+        style={{
+          background:
+            "radial-gradient(ellipse 55% 45% at 50% 50%, rgba(200, 121, 90, 0.12), transparent 72%)",
+        }}
+      />
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-16">
@@ -212,7 +217,14 @@ export function DownloadSection({ downloads = 20 }: DownloadSectionProps) {
         {/* Mobile Companion App for PIN Recovery */}
         <div className="mt-10 relative overflow-hidden rounded-3xl border border-[#C8795A]/30 bg-gradient-to-br from-[#162436] via-[#121E2D] to-[#0B131E] p-7 sm:p-10 shadow-2xl shadow-[#C8795A]/5">
           {/* Subtle Ambient Accent */}
-          <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#C8795A]/12 blur-[100px]" />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                "radial-gradient(circle 320px at 100% 0%, rgba(200, 121, 90, 0.14), transparent 70%)",
+            }}
+          />
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             {/* Left Column: Copy, Steps & Download CTA */}

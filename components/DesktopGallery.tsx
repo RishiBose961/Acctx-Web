@@ -118,10 +118,15 @@ export function DesktopGallery() {
 
   return (
     <section id="gallery" className="relative py-20 sm:py-28 overflow-hidden bg-[#091019]">
-      {/* Subtle Ambient Radial Lighting */}
-      <div className="pointer-events-none absolute inset-0 -z-10 flex items-center justify-center">
-        <div className="h-137.5 w-200 rounded-full bg-[#C8795A]/10 blur-[160px]" />
-      </div>
+      {/* Subtle Ambient Radial Lighting (zero CSS blur pass) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10"
+        style={{
+          background:
+            "radial-gradient(ellipse 60% 45% at 50% 50%, rgba(200, 121, 90, 0.10), transparent 72%)",
+        }}
+      />
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
