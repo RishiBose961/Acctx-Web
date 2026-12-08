@@ -149,7 +149,7 @@ export function DesktopGallery() {
                   key={s.id}
                   type="button"
                   onClick={() => setSelectedIdx(idx)}
-                  className={`w-full text-left rounded-2xl border p-4 transition-all ${
+                  className={`w-full text-left rounded-2xl border p-4 transition-transform active:scale-[0.99] ${
                     isSelected
                       ? "border-[#C8795A]/55 bg-[#121E2D] shadow-xl"
                       : "border-[#223349]/70 bg-[#0E1724]/50 hover:border-[#223349] hover:bg-[#121E2D]/60"
@@ -158,10 +158,10 @@ export function DesktopGallery() {
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2.5">
                       <span
-                        className={`flex h-6 w-6 items-center justify-center rounded-md font-mono text-[11px] font-bold transition-colors ${
+                        className={`flex h-6 w-6 items-center justify-center rounded-md font-mono text-[11px] font-bold ${
                           isSelected
                             ? "bg-[#C8795A] text-[#0B131E]"
-                            : "bg-[#162436] text-slate-400 border border-[#223349]"
+                            : "bg-[#162436] text-slate-300 border border-[#223349]"
                         }`}
                       >
                         {idx + 1}
@@ -174,13 +174,13 @@ export function DesktopGallery() {
                         {s.shortLabel}
                       </span>
                     </div>
-                    <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500">
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400">
                       {s.category}
                     </span>
                   </div>
 
                   {isSelected && (
-                    <div className="bg-fade-in mt-3 pt-3 border-t border-[#223349] space-y-2">
+                    <div className="mt-3 pt-3 border-t border-[#223349] space-y-2">
                       <p className="text-xs leading-relaxed text-slate-400">
                         {s.description}
                       </p>
@@ -201,7 +201,7 @@ export function DesktopGallery() {
 
           {/* Right Screenshot Frame Showcase */}
           <div className="lg:col-span-8">
-            <figure className="rounded-2xl border border-[#223349] bg-[#121E2D] shadow-2xl overflow-hidden backdrop-blur-xl">
+            <figure className="rounded-2xl border border-[#223349] bg-[#121E2D] shadow-2xl overflow-hidden">
               {/* Desktop Titlebar Mockup Header */}
               <div className="flex items-center justify-between border-b border-[#223349] bg-[#0E1724] px-4 py-3">
                 <div className="flex items-center gap-2">
@@ -235,8 +235,7 @@ export function DesktopGallery() {
                   src={current.src}
                   alt={current.alt}
                   fill
-                  priority
-                  sizes="(max-width: 1200px) 100vw, 900px"
+                  sizes="(max-width: 640px) calc(100vw - 2rem), (max-width: 1024px) calc(100vw - 3rem), 820px"
                   className="object-contain object-top transition-transform duration-500 group-hover:scale-[1.015]"
                 />
                 {/* Click to expand hover hint */}

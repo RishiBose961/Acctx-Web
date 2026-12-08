@@ -44,11 +44,13 @@ export function Hero({ downloads = 20 }: HeroProps) {
   });
   const [dropdownOpen, setDropdownOpen] = useState(false);
 
-  // Spendee-inspired smooth two-stage scroll state (threshold-based to keep 60fps+ zero-jank scrolling)
+  // Spendee-inspired smooth two-stage scroll state (IntersectionObserver sentinel = zero forced reflow)
   const heroRef = useRef<HTMLElement>(null);
+  const stageSentinelRef = useRef<HTMLDivElement>(null);
   const dropdownContainerRef = useRef<HTMLDivElement>(null);
   const [scrollStage, setScrollStage] = useState<0 | 1>(0);
   const [manualStage, setManualStage] = useState<0 | 1 | null>(null);
+  const [isHeroVisible, setIsHeroVisible] = useState(true);
   const lastScrollRef = useRef(0);
 
   // Live animated smartphone timer & recovery code cycling
@@ -126,48 +128,57 @@ export function Hero({ downloads = 20 }: HeroProps) {
   }, [dropdownOpen]);
 
   useEffect(() => {
-    let rafId = 0;
-    const handleScroll = () => {
-      if (rafId) return;
-      rafId = requestAnimationFrame(() => {
-        rafId = 0;
-        const el = heroRef.current;
-        if (!el) return;
+    const sentinel = stageSentinelRef.current;
+    if (!sentinel || typeof IntersectionObserver === "undefined") return;
 
-        if (window.innerWidth < 1024) {
-          // On smartphones, smoothly trigger Stage 1 as user scrolls down into the phone view
-          setScrollStage((prev) => {
-            if (window.scrollY >= 150) return 1;
-            if (window.scrollY <= 90) return 0;
-            return prev;
-          });
-        } else {
-          const rect = el.getBoundingClientRect();
-          const scrollable = Math.max(rect.height - window.innerHeight, 1);
-          const progress = Math.min(Math.max(-rect.top / scrollable, 0), 1);
-          setScrollStage((prev) => {
-            if (progress >= 0.30) return 1;
-            if (progress <= 0.22) return 0;
-            return prev;
-          });
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setScrollStage(0);
+        } else if (entry.boundingClientRect.bottom <= 0) {
+          setScrollStage(1);
         }
+      },
+      { threshold: 0 }
+    );
 
-        if (Math.abs(window.scrollY - lastScrollRef.current) > 48) {
-          setManualStage(null);
-          lastScrollRef.current = window.scrollY;
-        }
-      });
-    };
-
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => {
-      if (rafId) cancelAnimationFrame(rafId);
-      window.removeEventListener("scroll", handleScroll);
-    };
+    observer.observe(sentinel);
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
+    if (manualStage === null) return;
+    const onScroll = () => {
+      if (Math.abs(window.scrollY - lastScrollRef.current) > 48) {
+        setManualStage(null);
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [manualStage]);
+
+  const handleManualStage = (stage: 0 | 1) => {
+    lastScrollRef.current = window.scrollY;
+    setManualStage(stage);
+  };
+
+  const activeStage: 0 | 1 = manualStage !== null ? manualStage : scrollStage;
+
+  useEffect(() => {
+    const el = heroRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsHeroVisible(entry.isIntersecting);
+      },
+      { threshold: 0.05 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (activeStage !== 1 || !isHeroVisible) return;
     const timer = setInterval(() => {
       setPhoneTick((prev) => {
         if (prev <= 1) {
@@ -178,16 +189,19 @@ export function Hero({ downloads = 20 }: HeroProps) {
       });
     }, 1000);
     return () => clearInterval(timer);
-  }, []);
-
-  const activeStage: 0 | 1 = manualStage !== null ? manualStage : scrollStage;
-  const phonePercent = Math.round((phoneTick / 30) * 100);
+  }, [activeStage, isHeroVisible]);
 
   return (
     <section
       ref={heroRef}
       className="relative overflow-x-clip pt-6 pb-16 sm:pt-10 lg:pt-0 lg:pb-0 lg:min-h-[195vh]"
     >
+      {/* Zero-reflow scroll stage threshold sentinel */}
+      <div
+        ref={stageSentinelRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 left-0 right-0 h-[140px] lg:h-[28vh]"
+      />
       {/* Sticky Viewport Container clearing floating Navbar (top-20 = 80px) */}
       <div className="lg:sticky lg:top-20 lg:min-h-[calc(100vh-5rem)] flex items-center py-6 lg:py-10">
         {/* Static Pre-Blurred GPU Alpha Cross-Fade Glows (Zero Blur Re-Rasterization on Scroll) */}
@@ -207,29 +221,29 @@ export function Hero({ downloads = 20 }: HeroProps) {
             {/* LEFT COLUMN: Morphing Headline + Fixed Action CTAs */}
             <div className="lg:col-span-6 text-center lg:text-left relative z-20">
               {/* Two-Stage Cross-Fading Headline Slot (GPU transform-only) */}
-              <div className="relative min-h-[245px] sm:min-h-[265px] flex flex-col justify-center">
+              <div className="relative min-h-[265px] sm:min-h-[280px] flex flex-col justify-center">
                 {/* STAGE 0 COPY */}
                 <div
-                  className={`transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[opacity,transform] ${
+                  className={`relative transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${
                     activeStage === 0
-                      ? "opacity-100 translate-y-0 relative"
-                      : "opacity-0 -translate-y-4 pointer-events-none absolute inset-x-0 top-0"
+                      ? "opacity-100 translate-y-0"
+                      : "opacity-0 -translate-y-4 pointer-events-none"
                   }`}
                 >
-                  <div className="animate-lp-rise inline-flex items-center gap-2 rounded-full border border-[#C8795A]/30 bg-[#C8795A]/12 px-4 py-1.5 text-xs font-medium text-[#E09A7E] backdrop-blur-md mb-6">
-                    <span className="flex h-2 w-2 rounded-full bg-[#C8795A] animate-ping" />
+                  <div className="inline-flex items-center gap-2 rounded-full border border-[#C8795A]/30 bg-[#C8795A]/12 px-4 py-1.5 text-xs font-medium text-[#E09A7E] mb-6">
+                    <span className="flex h-2 w-2 rounded-full bg-[#C8795A] shadow-[0_0_8px_rgba(200,121,90,0.75)]" />
                     <SparklesIcon size={14} />
                     <span>Acctx v2.1.4 — A quiet home for your finances</span>
                   </div>
 
-                  <h1 className="animate-lp-rise rise-delay-1 text-4xl font-extrabold tracking-tight text-[#F3F0EA] sm:text-5xl xl:text-6xl leading-[1.08]">
+                  <h1 className="text-4xl font-extrabold tracking-tight text-[#F3F0EA] sm:text-5xl xl:text-6xl leading-[1.08]">
                     Your money.{" "}
                     <span className="bg-linear-to-r from-[#D88A6C] via-[#C8795A] to-[#E5A98E] bg-clip-text text-transparent">
                       Nobody else&apos;s business.
                     </span>
                   </h1>
 
-                  <p className="animate-lp-rise rise-delay-2 mt-5 max-w-xl mx-auto lg:mx-0 text-base text-slate-400 sm:text-lg leading-relaxed">
+                  <p className="mt-5 max-w-xl mx-auto lg:mx-0 text-base text-slate-400 sm:text-lg leading-relaxed">
                     Multi-bank accounting, recurring bill cycles, and in-memory PDF statement extraction—{" "}
                     <strong className="font-semibold text-[#F3F0EA]">
                       encrypted locally on your computer
@@ -240,13 +254,13 @@ export function Hero({ downloads = 20 }: HeroProps) {
 
                 {/* STAGE 1 COPY (Replaces Stage 0 smoothly on scroll) */}
                 <div
-                  className={`transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[opacity,transform] ${
+                  className={`absolute inset-0 flex flex-col justify-center transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${
                     activeStage === 1
-                      ? "opacity-100 translate-y-0 relative"
-                      : "opacity-0 translate-y-4 pointer-events-none absolute inset-x-0 top-0"
+                      ? "opacity-100 translate-y-0"
+                      : "opacity-0 translate-y-4 pointer-events-none"
                   }`}
                 >
-                  <div className="inline-flex items-center gap-2 rounded-full border border-[#6EE7B7]/30 bg-[#6EE7B7]/12 px-4 py-1.5 text-xs font-medium text-[#6EE7B7] backdrop-blur-md mb-6">
+                  <div className="inline-flex items-center gap-2 rounded-full border border-[#6EE7B7]/30 bg-[#6EE7B7]/12 px-4 py-1.5 text-xs font-medium text-[#6EE7B7] mb-6">
                     <SmartphoneIcon size={14} />
                     <span>Desktop Vault + AcctxM Recovery</span>
                     <span className="text-[#6EE7B7]/50">•</span>
@@ -269,7 +283,7 @@ export function Hero({ downloads = 20 }: HeroProps) {
               </div>
 
               {/* Main Download CTA Hub + Smooth Push-Down OS Drawer */}
-              <div ref={dropdownContainerRef} className="animate-lp-rise rise-delay-3 relative z-30 mt-8">
+              <div ref={dropdownContainerRef} className="relative z-30 mt-8">
                 <div className="flex flex-col items-center lg:items-start justify-center gap-3 sm:flex-row lg:justify-start">
                   <div className="inline-flex flex-col sm:flex-row items-center gap-2">
                     {/* Primary Download Button */}
@@ -278,7 +292,7 @@ export function Hero({ downloads = 20 }: HeroProps) {
                       href={platform.downloadUrl}
                       target={platform.available ? "_blank" : undefined}
                       rel={platform.available ? "noopener noreferrer" : undefined}
-                      className={`group relative flex items-center justify-center gap-3.5 rounded-xl px-6 py-3.5 text-sm sm:text-base font-bold shadow-xl transition-all active:scale-95 ${
+                      className={`group relative flex items-center justify-center gap-3.5 rounded-xl px-6 py-3.5 text-sm sm:text-base font-bold shadow-xl transition-transform active:scale-95 ${
                         platform.available
                           ? "bg-linear-to-r from-[#C8795A] to-[#D88A6C] text-[#0B131E] shadow-[#C8795A]/25 hover:from-[#D88A6C] hover:to-[#E09A7E] hover:shadow-2xl hover:shadow-[#C8795A]/35"
                           : "bg-[#121E2D] text-[#F3F0EA] border border-[#223349] hover:bg-[#162436]"
@@ -305,7 +319,7 @@ export function Hero({ downloads = 20 }: HeroProps) {
                         </div>
                         <span
                           className={`text-[11px] font-medium ${
-                            platform.available ? "text-[#0B131E]/75" : "text-slate-400"
+                            platform.available ? "text-[#0B131E]" : "text-slate-400"
                           }`}
                         >
                           {platform.available
@@ -320,7 +334,7 @@ export function Hero({ downloads = 20 }: HeroProps) {
                       type="button"
                       onClick={() => setDropdownOpen(!dropdownOpen)}
                       aria-expanded={dropdownOpen}
-                      className={`flex items-center gap-1.5 rounded-xl border px-3.5 py-3.5 text-xs font-semibold transition-colors ${
+                      className={`flex items-center gap-1.5 rounded-xl border px-3.5 py-3.5 text-xs font-semibold transition-transform active:scale-95 ${
                         dropdownOpen
                           ? "border-[#C8795A]/50 bg-[#162436] text-[#E09A7E]"
                           : "border-[#223349] bg-[#121E2D]/80 text-slate-300 hover:bg-[#162436] hover:text-[#F3F0EA]"
@@ -339,7 +353,7 @@ export function Hero({ downloads = 20 }: HeroProps) {
                   {/* Secondary CTA: Live Interactive Demo */}
                   <a
                     href="#preview"
-                    className="flex items-center gap-2 rounded-xl border border-[#223349] bg-[#121E2D]/80 px-5 py-3.5 text-sm font-semibold text-[#F3F0EA] transition-all hover:bg-[#162436] hover:border-[#C8795A]/40 active:scale-95"
+                    className="flex items-center gap-2 rounded-xl border border-[#223349] bg-[#121E2D]/80 px-5 py-3.5 text-sm font-semibold text-[#F3F0EA] transition-transform hover:bg-[#162436] hover:border-[#C8795A]/40 active:scale-95"
                   >
                     <span>Live Preview</span>
                     <span className="rounded bg-[#C8795A]/20 px-1.5 py-0.5 text-[10px] font-semibold text-[#E09A7E]">
@@ -348,85 +362,87 @@ export function Hero({ downloads = 20 }: HeroProps) {
                   </a>
                 </div>
 
-                {/* Smooth Collapsible OS Drawer — pushes trust strip down smoothly & returns on close */}
+                {/* Floating OS Drawer Popover — overlays smoothly without shifting below-fold content */}
                 <div
-                  className={`grid transition-[grid-template-rows,opacity,margin] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  aria-hidden={!dropdownOpen}
+                  className={`absolute left-0 right-0 top-full mt-3 z-40 transition-[opacity,transform] duration-200 ease-out origin-top will-change-transform ${
                     dropdownOpen
-                      ? "grid-rows-[1fr] opacity-100 mt-3"
-                      : "grid-rows-[0fr] opacity-0 mt-0 pointer-events-none"
+                      ? "opacity-100 translate-y-0 scale-100 pointer-events-auto"
+                      : "opacity-0 -translate-y-2 scale-95 pointer-events-none"
                   }`}
                 >
-                  <div className="overflow-hidden">
-                    <div className="mx-auto lg:mx-0 max-w-xl rounded-2xl border border-[#223349] bg-[#121E2D] p-2 shadow-2xl grid grid-cols-1 sm:grid-cols-3 gap-1.5 text-left">
-                      <button
-                        type="button"
-                        onClick={() => selectOS("windows")}
-                        className={`flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs transition-colors ${
-                          platform.os === "windows"
-                            ? "bg-[#C8795A]/20 text-[#E09A7E] font-semibold border border-[#C8795A]/30"
-                            : "text-slate-300 hover:bg-[#162436] border border-transparent"
-                        }`}
-                      >
-                        <WindowsIcon size={16} className="shrink-0" />
-                        <div className="min-w-0 flex-1">
-                          <div className="flex items-center justify-between gap-1">
-                            <span className="truncate">Windows</span>
-                            {platform.os === "windows" && <CheckIcon size={12} className="shrink-0" />}
-                          </div>
-                          <div className="text-[10px] text-slate-400 truncate">.exe • 139 MB</div>
+                  <div className="mx-auto lg:mx-0 max-w-xl rounded-2xl border border-[#223349] bg-[#121E2D] p-2 shadow-2xl shadow-black/60 grid grid-cols-1 sm:grid-cols-3 gap-1.5 text-left">
+                    <button
+                      type="button"
+                      tabIndex={dropdownOpen ? 0 : -1}
+                      onClick={() => selectOS("windows")}
+                      className={`flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs transition-transform active:scale-[0.98] ${
+                        platform.os === "windows"
+                          ? "bg-[#C8795A]/20 text-[#E09A7E] font-semibold border border-[#C8795A]/30"
+                          : "text-slate-300 hover:bg-[#162436] border border-transparent"
+                      }`}
+                    >
+                      <WindowsIcon size={16} className="shrink-0" />
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center justify-between gap-1">
+                          <span className="truncate">Windows</span>
+                          {platform.os === "windows" && <CheckIcon size={12} className="shrink-0" />}
                         </div>
-                      </button>
+                        <div className="text-[10px] text-slate-400 truncate">.exe • 139 MB</div>
+                      </div>
+                    </button>
 
-                      <button
-                        type="button"
-                        onClick={() => selectOS("mac")}
-                        className={`flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs transition-colors ${
-                          platform.os === "mac"
-                            ? "bg-[#C8795A]/20 text-[#E09A7E] font-semibold border border-[#C8795A]/30"
-                            : "text-slate-300 hover:bg-[#162436] border border-transparent"
-                        }`}
-                      >
-                        <AppleIcon size={16} className="shrink-0" />
-                        <div className="min-w-0 flex-1">
-                          <div className="flex items-center justify-between gap-1">
-                            <span className="truncate">macOS</span>
-                            {platform.os === "mac" && <CheckIcon size={12} className="shrink-0" />}
-                          </div>
-                          <div className="text-[10px] text-slate-400 truncate">.dmg • 177 MB</div>
+                    <button
+                      type="button"
+                      tabIndex={dropdownOpen ? 0 : -1}
+                      onClick={() => selectOS("mac")}
+                      className={`flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs transition-transform active:scale-[0.98] ${
+                        platform.os === "mac"
+                          ? "bg-[#C8795A]/20 text-[#E09A7E] font-semibold border border-[#C8795A]/30"
+                          : "text-slate-300 hover:bg-[#162436] border border-transparent"
+                      }`}
+                    >
+                      <AppleIcon size={16} className="shrink-0" />
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center justify-between gap-1">
+                          <span className="truncate">macOS</span>
+                          {platform.os === "mac" && <CheckIcon size={12} className="shrink-0" />}
                         </div>
-                      </button>
+                        <div className="text-[10px] text-slate-400 truncate">.dmg • 177 MB</div>
+                      </div>
+                    </button>
 
-                      <button
-                        type="button"
-                        onClick={() => selectOS("linux")}
-                        className={`flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs transition-colors ${
-                          platform.os === "linux"
-                            ? "bg-[#C8795A]/20 text-[#E09A7E] font-semibold border border-[#C8795A]/30"
-                            : "text-slate-300 hover:bg-[#162436] border border-transparent"
-                        }`}
-                      >
-                        <LinuxIcon size={16} className="shrink-0" />
-                        <div className="min-w-0 flex-1">
-                          <div className="flex items-center justify-between gap-1">
-                            <span className="truncate">Linux</span>
-                            {platform.os === "linux" && <CheckIcon size={12} className="shrink-0" />}
-                          </div>
-                          <div className="text-[10px] text-slate-400 truncate">.AppImage • 194 MB</div>
+                    <button
+                      type="button"
+                      tabIndex={dropdownOpen ? 0 : -1}
+                      onClick={() => selectOS("linux")}
+                      className={`flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-xs transition-transform active:scale-[0.98] ${
+                        platform.os === "linux"
+                          ? "bg-[#C8795A]/20 text-[#E09A7E] font-semibold border border-[#C8795A]/30"
+                          : "text-slate-300 hover:bg-[#162436] border border-transparent"
+                      }`}
+                    >
+                      <LinuxIcon size={16} className="shrink-0" />
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center justify-between gap-1">
+                          <span className="truncate">Linux</span>
+                          {platform.os === "linux" && <CheckIcon size={12} className="shrink-0" />}
                         </div>
-                      </button>
-                    </div>
+                        <div className="text-[10px] text-slate-400 truncate">.AppImage • 194 MB</div>
+                      </div>
+                    </button>
                   </div>
                 </div>
               </div>
 
               {/* Social Proof & Trust Row (Lower z-index than CTA dropdown) */}
-              <div className="animate-lp-rise rise-delay-4 relative z-10 mt-6 space-y-4">
+              <div className="relative z-10 mt-6 space-y-4">
                 <div className="flex items-center justify-center lg:justify-start gap-2 text-xs font-medium text-slate-400">
-                  <span className="flex h-2 w-2 rounded-full bg-[#6EE7B7] animate-pulse" />
+                  <span className="flex h-2 w-2 rounded-full bg-[#6EE7B7]" />
                   <span>
                     <strong className="text-[#F3F0EA] font-semibold">{downloads}+</strong> downloads on GitHub
                   </span>
-                  <span className="text-slate-600">•</span>
+                  <span aria-hidden="true" className="text-slate-400">•</span>
                   <span>100% Free &amp; Open Source</span>
                 </div>
 
@@ -452,10 +468,10 @@ export function Hero({ downloads = 20 }: HeroProps) {
               <div className="relative w-full max-w-[490px] flex items-center justify-center lg:justify-end py-4">
                 {/* Sliding Desktop Window Card (Rises smoothly via GPU transform/opacity) */}
                 <div
-                  className={`hidden sm:block absolute left-0 top-10 w-[290px] rounded-2xl border border-[#223349] bg-[#121E2D] p-4 shadow-2xl transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[opacity,transform] ${
+                  className={`hidden sm:block absolute left-0 top-10 w-[290px] rounded-2xl border border-[#223349] bg-[#121E2D] p-4 shadow-2xl transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${
                     activeStage === 1
-                      ? "opacity-100 translate-y-0 scale-100"
-                      : "opacity-40 translate-y-8 scale-95"
+                      ? "translate-y-0 scale-100"
+                      : "translate-y-8 scale-95"
                   }`}
                 >
                   <div className="flex items-center justify-between border-b border-[#223349] pb-2.5">
@@ -494,11 +510,14 @@ export function Hero({ downloads = 20 }: HeroProps) {
 
                 {/* Sticky Animated Smartphone Mockup (Always Upright - Zero Tilt) */}
                 <div
-                  className={`relative z-10 w-[268px] sm:w-[280px] rounded-[2.6rem] border-[6px] border-[#223349] bg-[#091019] p-3.5 shadow-2xl shadow-black/80 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform animate-lp-rise rise-delay-2 ${
+                  className={`relative z-10 w-[268px] sm:w-[280px] rounded-[2.6rem] border-[6px] border-[#223349] bg-[#091019] p-3.5 shadow-2xl shadow-black/80 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${
                     activeStage === 1 ? "lg:translate-x-2" : "lg:-translate-x-8"
                   }`}
                 >
-                  <div className="animate-float-slow">
+                  <div
+                    className="animate-float-slow"
+                    style={{ animationPlayState: isHeroVisible ? "running" : "paused" }}
+                  >
                     {/* Phone Notch */}
                     <div className="mx-auto mb-3 h-1.5 w-16 rounded-full bg-[#223349]" />
 
@@ -532,10 +551,10 @@ export function Hero({ downloads = 20 }: HeroProps) {
                           </div>
                           {/* Animated Cash Flow Bars inside Phone */}
                           <div className="mt-3 flex items-end gap-1.5 h-12">
-                            <span className="flex-1 rounded-t bg-[#6EE7B7]/75 h-[62%] animate-pulse" />
+                            <span className="flex-1 rounded-t bg-[#6EE7B7]/75 h-[62%]" />
                             <span className="flex-1 rounded-t bg-[#C8795A]/80 h-[44%]" />
                             <span className="flex-1 rounded-t bg-[#6EE7B7]/85 h-[82%]" />
-                            <span className="flex-1 rounded-t bg-[#C8795A]/80 h-[38%] animate-pulse" />
+                            <span className="flex-1 rounded-t bg-[#C8795A]/80 h-[38%]" />
                             <span className="flex-1 rounded-t bg-[#6EE7B7] h-[95%]" />
                             <span className="flex-1 rounded-t bg-[#C8795A] h-[50%]" />
                           </div>
@@ -607,8 +626,8 @@ export function Hero({ downloads = 20 }: HeroProps) {
                           </div>
                           <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-[#091019]">
                             <div
-                              className="h-full rounded-full bg-[#C8795A] transition-all duration-700"
-                              style={{ width: `${phonePercent}%` }}
+                              className="h-full w-full origin-left rounded-full bg-[#C8795A] transition-transform duration-700"
+                              style={{ transform: `scaleX(${phoneTick / 30})` }}
                             />
                           </div>
                           <div className="mt-2 flex items-center justify-between text-[9px] text-slate-400">
@@ -622,7 +641,7 @@ export function Hero({ downloads = 20 }: HeroProps) {
                             <div className="text-[10px] font-medium text-slate-300">
                               Work Laptop Vault
                             </div>
-                            <div className="text-[9px] text-slate-500">Multi-vault local pair</div>
+                            <div className="text-[9px] text-slate-400">Multi-vault local pair</div>
                           </div>
                           <LockIcon size={12} className="text-[#6EE7B7]" />
                         </div>
@@ -641,8 +660,8 @@ export function Hero({ downloads = 20 }: HeroProps) {
               <div className="mt-5 inline-flex items-center gap-1.5 rounded-full border border-[#223349] bg-[#121E2D]/85 p-1 text-[11px] font-semibold">
                 <button
                   type="button"
-                  onClick={() => setManualStage(0)}
-                  className={`rounded-full px-3 py-1 transition-all ${
+                  onClick={() => handleManualStage(0)}
+                  className={`rounded-full px-3 py-1 transition-transform active:scale-95 ${
                     activeStage === 0
                       ? "bg-[#C8795A] text-[#0B131E]"
                       : "text-slate-400 hover:text-[#F3F0EA]"
@@ -652,8 +671,8 @@ export function Hero({ downloads = 20 }: HeroProps) {
                 </button>
                 <button
                   type="button"
-                  onClick={() => setManualStage(1)}
-                  className={`rounded-full px-3 py-1 transition-all ${
+                  onClick={() => handleManualStage(1)}
+                  className={`rounded-full px-3 py-1 transition-transform active:scale-95 ${
                     activeStage === 1
                       ? "bg-[#6EE7B7] text-[#0B131E]"
                       : "text-slate-400 hover:text-[#F3F0EA]"

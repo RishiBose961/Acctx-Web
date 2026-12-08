@@ -75,7 +75,7 @@ export function SecurityShowcase() {
             <div className="rounded-2xl border border-[#223349] bg-[#091019]/95 p-6 sm:p-8 space-y-4">
               <div className="text-xs font-mono font-semibold uppercase tracking-wider text-[#E09A7E] flex items-center justify-between">
                 <span>Local Data Flow Diagram</span>
-                <span className="text-slate-500">Air-Gapped</span>
+                <span className="text-slate-400">Air-Gapped</span>
               </div>
 
               {/* Step 1 */}
@@ -93,7 +93,7 @@ export function SecurityShowcase() {
               </div>
 
               {/* Flow Arrow */}
-              <div className="flex justify-center text-slate-500 font-mono text-xs">
+              <div className="flex justify-center text-slate-400 font-mono text-xs">
                 ↓ Local Key Derivation
               </div>
 
@@ -112,7 +112,7 @@ export function SecurityShowcase() {
               </div>
 
               {/* Flow Arrow */}
-              <div className="flex justify-center text-slate-500 font-mono text-xs">
+              <div className="flex justify-center text-slate-400 font-mono text-xs">
                 ↓ Isolated Local Storage
               </div>
 

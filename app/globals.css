@@ -89,10 +89,10 @@ body {
 /* Floating animation */
 @keyframes float {
   0%, 100% {
-    transform: translateY(0px);
+    transform: translate3d(0, 0, 0);
   }
   50% {
-    transform: translateY(-8px);
+    transform: translate3d(0, -8px, 0);
   }
 }
 
@@ -102,10 +102,10 @@ body {
 
 @keyframes floatSlow {
   0%, 100% {
-    transform: translateY(0px);
+    transform: translate3d(0, 0, 0);
   }
   50% {
-    transform: translateY(-10px);
+    transform: translate3d(0, -10px, 0);
   }
 }
 
@@ -117,20 +117,20 @@ body {
   animation: floatSlow 8.5s ease-in-out infinite reverse;
 }
 
-/* Spendee-style staggered entrance */
+/* Above-the-fold safe reveal (keeps LCP at opacity: 1 immediately) */
 @keyframes lpRise {
   0% {
-    opacity: 0;
-    transform: translateY(22px);
+    opacity: 1;
+    transform: translate3d(0, 8px, 0);
   }
   100% {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
   }
 }
 
 .animate-lp-rise {
-  animation: lpRise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: lpRise 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .rise-delay-1 {
@@ -149,32 +149,18 @@ body {
   animation-delay: 320ms;
 }
 
-/* Animated dashed packet trail */
-@keyframes packetDash {
-  to {
-    stroke-dashoffset: -32;
-  }
-}
-
-.animate-packet-dash {
-  animation: packetDash 1.6s linear infinite;
-}
-
-/* Linear wireframe stroke draw */
+/* Composited wireframe reveal (avoids non-composited stroke-dashoffset animations) */
 @keyframes wireDraw {
   from {
-    stroke-dashoffset: 600;
-    opacity: 0.25;
+    opacity: 0.35;
   }
   to {
-    stroke-dashoffset: 0;
     opacity: 1;
   }
 }
 
 .animate-wire-draw {
-  stroke-dasharray: 600;
-  animation: wireDraw 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: wireDraw 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 /* Subtle dot-matrix & isometric surface backdrops */

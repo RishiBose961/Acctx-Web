@@ -350,17 +350,17 @@ export function Features() {
                     key={step.num}
                     type="button"
                     onClick={() => setActiveStep(idx)}
-                    className={`w-full text-left rounded-2xl border p-4 transition-all flex gap-4 items-start ${
+                    className={`w-full text-left rounded-2xl border p-4 transition-transform active:scale-[0.99] flex gap-4 items-start ${
                       isActive
                         ? "border-[#C8795A]/50 bg-[#121E2D] shadow-lg"
-                        : "border-[#223349]/60 bg-[#0E1724]/50 opacity-70 hover:opacity-100 hover:border-[#223349]"
+                        : "border-[#223349] bg-[#0E1724] hover:border-[#2F4562] hover:bg-[#111C2B]"
                     }`}
                   >
                     <div
-                      className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg font-mono text-xs font-bold transition-colors ${
+                      className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg font-mono text-xs font-bold ${
                         isActive
                           ? "bg-[#C8795A] text-[#0B131E]"
-                          : "bg-[#162436] text-slate-400 border border-[#223349]"
+                          : "bg-[#162436] text-slate-300 border border-[#223349]"
                       }`}
                     >
                       {step.num}
@@ -369,7 +369,11 @@ export function Features() {
                       <h3 className="text-sm sm:text-base font-bold text-[#F3F0EA]">
                         {step.title}
                       </h3>
-                      <p className="mt-1 text-xs leading-relaxed text-slate-400">
+                      <p
+                        className={`mt-1 text-xs leading-relaxed ${
+                          isActive ? "text-slate-300" : "text-slate-400"
+                        }`}
+                      >
                         {step.desc}
                       </p>
                     </div>
