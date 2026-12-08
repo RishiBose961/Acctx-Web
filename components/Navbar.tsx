@@ -10,7 +10,8 @@ export function Navbar() {
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 28);
+      const next = window.scrollY > 28;
+      setScrolled((prev) => (prev === next ? prev : next));
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -19,19 +20,19 @@ export function Navbar() {
 
   return (
     <header
-      className={`sticky z-50 w-full transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-        scrolled ? "top-3 px-3 sm:px-6" : "top-0 px-0"
+      className={`sticky top-0 z-50 w-full transition-[padding] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        scrolled ? "pt-3 px-3 sm:px-6" : "pt-0 px-0"
       }`}
     >
       <div
-        className={`mx-auto transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] backdrop-blur-xl ${
+        className={`mx-auto transition-[max-width,border-radius,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] backdrop-blur-xl ${
           scrolled
-            ? "max-w-5xl rounded-full border border-[#223349] bg-[#121E2D]/88 shadow-2xl shadow-black/45"
+            ? "max-w-5xl rounded-full border border-[#223349] bg-[#121E2D]/90 shadow-2xl shadow-black/45"
             : "max-w-full border-b border-[#223349] bg-[#0B131E]/85"
         }`}
       >
         <div
-          className={`mx-auto flex items-center justify-between transition-all duration-500 ${
+          className={`mx-auto flex items-center justify-between transition-[height,padding] duration-300 ${
             scrolled ? "h-14 px-4 sm:px-6" : "h-16 max-w-7xl px-4 sm:px-6 lg:px-8"
           }`}
         >
