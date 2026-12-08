@@ -20,17 +20,17 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 h-16 w-full">
-      {/* Docked full-width backdrop (GPU opacity cross-fade) */}
+      {/* Docked full-width backdrop (GPU opacity cross-fade, no backdrop-filter stall on scroll) */}
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-0 border-b border-[#223349] bg-[#0B131E]/85 backdrop-blur-xl transition-opacity duration-300 ${
+        className={`pointer-events-none absolute inset-0 border-b border-[#223349] bg-[#0B131E]/95 transition-opacity duration-300 ${
           scrolled ? "opacity-0" : "opacity-100"
         }`}
       />
       {/* Scrolled floating pill backdrop (GPU opacity cross-fade, zero layout shift) */}
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-x-3 sm:inset-x-6 top-1.5 bottom-1.5 mx-auto max-w-6xl rounded-full border border-[#223349] bg-[#121E2D]/90 shadow-2xl shadow-black/45 backdrop-blur-xl transition-opacity duration-300 ${
+        className={`pointer-events-none absolute inset-x-3 sm:inset-x-6 top-1.5 bottom-1.5 mx-auto max-w-6xl rounded-full border border-[#223349] bg-[#121E2D]/95 shadow-2xl shadow-black/45 transition-opacity duration-300 ${
           scrolled ? "opacity-100" : "opacity-0"
         }`}
       />
@@ -118,7 +118,7 @@ export function Navbar() {
       {/* Mobile Menu */}
       {mobileMenuOpen && (
         <div
-          className={`relative border border-[#223349] bg-[#0E1724]/95 backdrop-blur-xl px-4 py-6 md:hidden ${
+          className={`relative border border-[#223349] bg-[#0E1724]/98 px-4 py-6 md:hidden ${
             scrolled ? "mx-3 mt-1.5 rounded-2xl shadow-2xl" : "border-x-0 border-t-0"
           }`}
         >

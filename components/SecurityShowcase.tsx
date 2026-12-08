@@ -7,7 +7,14 @@ export function SecurityShowcase() {
         <div className="rounded-3xl border border-[#223349] bg-gradient-to-b from-[#121E2D] to-[#0B131E] p-8 sm:p-14 shadow-2xl relative overflow-hidden">
           {/* Spendee-Inspired Dot-Matrix Backdrop & Glow */}
           <div className="pointer-events-none absolute inset-0 bg-dot-matrix opacity-35" />
-          <div className="pointer-events-none absolute top-0 right-0 h-96 w-96 rounded-full bg-[#C8795A]/12 blur-[120px]" />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                "radial-gradient(circle 420px at 100% 0%, rgba(200, 121, 90, 0.14), transparent 72%)",
+            }}
+          />
 
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             {/* Left Column: Privacy Philosophy */}

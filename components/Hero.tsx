@@ -49,9 +49,7 @@ export function Hero({ downloads = 20 }: HeroProps) {
   const stageSentinelRef = useRef<HTMLDivElement>(null);
   const dropdownContainerRef = useRef<HTMLDivElement>(null);
   const [scrollStage, setScrollStage] = useState<0 | 1>(0);
-  const [manualStage, setManualStage] = useState<0 | 1 | null>(null);
   const [isHeroVisible, setIsHeroVisible] = useState(true);
-  const lastScrollRef = useRef(0);
 
   // Live animated smartphone timer & recovery code cycling
   const [phoneTick, setPhoneTick] = useState(22);
@@ -147,24 +145,6 @@ export function Hero({ downloads = 20 }: HeroProps) {
   }, []);
 
   useEffect(() => {
-    if (manualStage === null) return;
-    const onScroll = () => {
-      if (Math.abs(window.scrollY - lastScrollRef.current) > 48) {
-        setManualStage(null);
-      }
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [manualStage]);
-
-  const handleManualStage = (stage: 0 | 1) => {
-    lastScrollRef.current = window.scrollY;
-    setManualStage(stage);
-  };
-
-  const activeStage: 0 | 1 = manualStage !== null ? manualStage : scrollStage;
-
-  useEffect(() => {
     const el = heroRef.current;
     if (!el || typeof IntersectionObserver === "undefined") return;
     const observer = new IntersectionObserver(
@@ -178,7 +158,7 @@ export function Hero({ downloads = 20 }: HeroProps) {
   }, []);
 
   useEffect(() => {
-    if (activeStage !== 1 || !isHeroVisible) return;
+    if (scrollStage !== 1 || !isHeroVisible) return;
     const timer = setInterval(() => {
       setPhoneTick((prev) => {
         if (prev <= 1) {
@@ -189,30 +169,38 @@ export function Hero({ downloads = 20 }: HeroProps) {
       });
     }, 1000);
     return () => clearInterval(timer);
-  }, [activeStage, isHeroVisible]);
+  }, [scrollStage, isHeroVisible]);
 
   return (
     <section
       ref={heroRef}
-      className="relative overflow-x-clip pt-6 pb-16 sm:pt-10 lg:pt-0 lg:pb-0 lg:min-h-[195vh]"
+      className="relative overflow-x-clip pt-6 pb-16 sm:pt-10 lg:pt-0 lg:pb-0 lg:min-h-[145vh]"
     >
       {/* Zero-reflow scroll stage threshold sentinel */}
       <div
         ref={stageSentinelRef}
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-0 right-0 h-[140px] lg:h-[28vh]"
+        className="pointer-events-none absolute top-0 left-0 right-0 h-[140px] lg:h-[20vh]"
       />
       {/* Sticky Viewport Container clearing floating Navbar (top-20 = 80px) */}
       <div className="lg:sticky lg:top-20 lg:min-h-[calc(100vh-5rem)] flex items-center py-6 lg:py-10">
-        {/* Static Pre-Blurred GPU Alpha Cross-Fade Glows (Zero Blur Re-Rasterization on Scroll) */}
+        {/* Static Radial Alpha Cross-Fade Glows (Zero Blur Filter Pass on Scroll) */}
         <div className="pointer-events-none absolute inset-0 -z-10 flex items-center justify-center overflow-hidden">
           <div
-            className="h-[440px] w-[580px] rounded-full bg-[#C8795A]/16 blur-[130px] transition-opacity duration-700 ease-out"
-            style={{ opacity: activeStage === 0 ? 1 : 0.2 }}
+            className="h-[620px] w-[780px] transition-opacity duration-700 ease-out"
+            style={{
+              background:
+                "radial-gradient(ellipse 55% 50% at 50% 50%, rgba(200, 121, 90, 0.16), transparent 72%)",
+              opacity: scrollStage === 0 ? 1 : 0.2,
+            }}
           />
           <div
-            className="absolute right-[12%] top-[18%] h-[380px] w-[480px] rounded-full bg-[#6EE7B7]/14 blur-[130px] transition-opacity duration-700 ease-out"
-            style={{ opacity: activeStage === 1 ? 1 : 0 }}
+            className="absolute right-[8%] top-[12%] h-[540px] w-[660px] transition-opacity duration-700 ease-out"
+            style={{
+              background:
+                "radial-gradient(ellipse 55% 50% at 50% 50%, rgba(110, 231, 183, 0.14), transparent 72%)",
+              opacity: scrollStage === 1 ? 1 : 0,
+            }}
           />
         </div>
 
@@ -224,8 +212,8 @@ export function Hero({ downloads = 20 }: HeroProps) {
               <div className="relative min-h-[265px] sm:min-h-[280px] flex flex-col justify-center">
                 {/* STAGE 0 COPY */}
                 <div
-                  className={`relative transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${
-                    activeStage === 0
+                  className={`relative transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    scrollStage === 0
                       ? "opacity-100 translate-y-0"
                       : "opacity-0 -translate-y-4 pointer-events-none"
                   }`}
@@ -254,8 +242,8 @@ export function Hero({ downloads = 20 }: HeroProps) {
 
                 {/* STAGE 1 COPY (Replaces Stage 0 smoothly on scroll) */}
                 <div
-                  className={`absolute inset-0 flex flex-col justify-center transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${
-                    activeStage === 1
+                  className={`absolute inset-0 flex flex-col justify-center transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    scrollStage === 1
                       ? "opacity-100 translate-y-0"
                       : "opacity-0 translate-y-4 pointer-events-none"
                   }`}
@@ -365,7 +353,7 @@ export function Hero({ downloads = 20 }: HeroProps) {
                 {/* Floating OS Drawer Popover — overlays smoothly without shifting below-fold content */}
                 <div
                   aria-hidden={!dropdownOpen}
-                  className={`absolute left-0 right-0 top-full mt-3 z-40 transition-[opacity,transform] duration-200 ease-out origin-top will-change-transform ${
+                  className={`absolute left-0 right-0 top-full mt-3 z-40 transition-[opacity,transform] duration-200 ease-out origin-top ${
                     dropdownOpen
                       ? "opacity-100 translate-y-0 scale-100 pointer-events-auto"
                       : "opacity-0 -translate-y-2 scale-95 pointer-events-none"
@@ -468,8 +456,8 @@ export function Hero({ downloads = 20 }: HeroProps) {
               <div className="relative w-full max-w-[490px] flex items-center justify-center lg:justify-end py-4">
                 {/* Sliding Desktop Window Card (Rises smoothly via GPU transform/opacity) */}
                 <div
-                  className={`hidden sm:block absolute left-0 top-10 w-[290px] rounded-2xl border border-[#223349] bg-[#121E2D] p-4 shadow-2xl transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${
-                    activeStage === 1
+                  className={`hidden sm:block absolute left-0 top-10 w-[290px] rounded-2xl border border-[#223349] bg-[#121E2D] p-4 shadow-2xl transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    scrollStage === 1
                       ? "translate-y-0 scale-100"
                       : "translate-y-8 scale-95"
                   }`}
@@ -510,8 +498,8 @@ export function Hero({ downloads = 20 }: HeroProps) {
 
                 {/* Sticky Animated Smartphone Mockup (Always Upright - Zero Tilt) */}
                 <div
-                  className={`relative z-10 w-[268px] sm:w-[280px] rounded-[2.6rem] border-[6px] border-[#223349] bg-[#091019] p-3.5 shadow-2xl shadow-black/80 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${
-                    activeStage === 1 ? "lg:translate-x-2" : "lg:-translate-x-8"
+                  className={`relative z-10 w-[268px] sm:w-[280px] rounded-[2.6rem] border-[6px] border-[#223349] bg-[#091019] p-3.5 shadow-2xl shadow-black/80 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    scrollStage === 1 ? "lg:translate-x-2" : "lg:-translate-x-8"
                   }`}
                 >
                   <div
@@ -525,8 +513,8 @@ export function Hero({ downloads = 20 }: HeroProps) {
                     <div className="relative min-h-[348px] overflow-hidden rounded-2xl border border-[#223349]/80 bg-[#0E1724] p-3.5">
                       {/* SCREEN STAGE 0: Live Cash Flow & Recurring Dues */}
                       <div
-                        className={`transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[opacity,transform] ${
-                          activeStage === 0
+                        className={`transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                          scrollStage === 0
                             ? "opacity-100 translate-y-0 relative"
                             : "opacity-0 -translate-y-4 pointer-events-none absolute inset-3.5"
                         }`}
@@ -591,8 +579,8 @@ export function Hero({ downloads = 20 }: HeroProps) {
 
                       {/* SCREEN STAGE 1: AcctxM Live Offline PIN Recovery */}
                       <div
-                        className={`transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[opacity,transform] ${
-                          activeStage === 1
+                        className={`transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                          scrollStage === 1
                             ? "opacity-100 translate-y-0 relative"
                             : "opacity-0 translate-y-4 pointer-events-none absolute inset-3.5"
                         }`}
@@ -654,32 +642,6 @@ export function Hero({ downloads = 20 }: HeroProps) {
                     </div>
                   </div>
                 </div>
-              </div>
-
-              {/* Stage Switcher Pill (Visual scroll cue + clickable preview toggle) */}
-              <div className="mt-5 inline-flex items-center gap-1.5 rounded-full border border-[#223349] bg-[#121E2D]/85 p-1 text-[11px] font-semibold">
-                <button
-                  type="button"
-                  onClick={() => handleManualStage(0)}
-                  className={`rounded-full px-3 py-1 transition-transform active:scale-95 ${
-                    activeStage === 0
-                      ? "bg-[#C8795A] text-[#0B131E]"
-                      : "text-slate-400 hover:text-[#F3F0EA]"
-                  }`}
-                >
-                  01 Vault Overview
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleManualStage(1)}
-                  className={`rounded-full px-3 py-1 transition-transform active:scale-95 ${
-                    activeStage === 1
-                      ? "bg-[#6EE7B7] text-[#0B131E]"
-                      : "text-slate-400 hover:text-[#F3F0EA]"
-                  }`}
-                >
-                  02 Desktop + AcctxM
-                </button>
               </div>
             </div>
           </div>

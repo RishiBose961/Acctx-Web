@@ -35,7 +35,7 @@ export function RevealOnScroll({
           observer.disconnect();
         }
       },
-      { threshold: 0.08, rootMargin: "0px 0px -40px 0px" }
+      { threshold: 0.01, rootMargin: "120px 0px 120px 0px" }
     );
 
     observer.observe(el);
@@ -46,8 +46,8 @@ export function RevealOnScroll({
     <div
       ref={ref}
       style={{ transitionDelay: `${delayMs}ms` }}
-      className={`transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-        revealed ? "opacity-100" : "opacity-0 translate-y-4"
+      className={`transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        revealed ? "opacity-100" : "opacity-0 translate-y-2"
       } ${className}`}
     >
       {children}
