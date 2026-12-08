@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://acctx.vercel.app";
 
 export const viewport: Viewport = {
-  themeColor: "#090a0f",
+  themeColor: "#0B131E",
   width: "device-width",
   initialScale: 1,
 };
@@ -167,7 +167,7 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased dark`}
     >
-      <body className="min-h-full flex flex-col bg-[#090a0f] text-zinc-100 bg-mesh">
+      <body className="min-h-full flex flex-col bg-[#0B131E] text-[#F3F0EA] bg-mesh">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdSoftware) }}

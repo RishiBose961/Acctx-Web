@@ -2,28 +2,28 @@ import { DownloadIcon, GithubIcon, ShieldIcon } from "./icons";
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/8 bg-[#07090e] py-14 text-zinc-400 text-xs">
+    <footer className="border-t border-[#223349] bg-[#091019] py-14 text-slate-400 text-xs">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-10 border-b border-white/6">
+        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-10 border-b border-[#223349]">
           {/* Logo & Tagline */}
           <div className="max-w-md">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/20 text-emerald-400">
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#C8795A]/15 border border-[#C8795A]/30 text-[#E09A7E]">
                 <ShieldIcon size={16} />
               </div>
-              <span className="text-lg font-bold text-white tracking-tight">
+              <span className="text-lg font-bold text-[#F3F0EA] tracking-tight">
                 Acctx
               </span>
-              <span className="rounded bg-white/10 px-1.5 py-0.5 text-[10px] font-mono text-zinc-300">
+              <span className="rounded bg-[#121E2D] border border-[#223349] px-1.5 py-0.5 text-[10px] font-mono text-slate-300">
                 v2.1.4
               </span>
             </div>
-            <p className="mt-3 text-xs leading-relaxed text-zinc-400">
+            <p className="mt-3 text-xs leading-relaxed text-slate-400">
               Modern, private, offline-first personal finance and smart bill
               reminder application for Windows, macOS, and Linux. Zero
               telemetry, zero cloud tracking.
             </p>
-            <p className="mt-3 text-xs leading-relaxed text-zinc-400">
+            <p className="mt-3 text-xs leading-relaxed text-slate-400">
               IDEA BY RISHI BOSE / DESIGN BY AYAN BANERJEE
             </p>
           </div>
@@ -31,7 +31,7 @@ export function Footer() {
           {/* Links Grid */}
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-8 text-xs">
             <div>
-              <div className="font-semibold text-white uppercase tracking-wider text-[11px] mb-3">
+              <div className="font-semibold text-[#F3F0EA] uppercase tracking-wider text-[11px] mb-3">
                 Product
               </div>
               <ul className="space-y-2">
@@ -79,7 +79,7 @@ export function Footer() {
             </div>
 
             <div>
-              <div className="font-semibold text-white uppercase tracking-wider text-[11px] mb-3">
+              <div className="font-semibold text-[#F3F0EA] uppercase tracking-wider text-[11px] mb-3">
                 Comparison
               </div>
               <ul className="space-y-2">
@@ -110,7 +110,7 @@ export function Footer() {
             </div>
 
             <div>
-              <div className="font-semibold text-white uppercase tracking-wider text-[11px] mb-3">
+              <div className="font-semibold text-[#F3F0EA] uppercase tracking-wider text-[11px] mb-3">
                 Open Source
               </div>
               <ul className="space-y-2">
@@ -142,7 +142,7 @@ export function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-zinc-500">
+        <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-500">
           <div>© 2026 Acctx. Released under the MIT Open Source License.</div>
           <div className="flex items-center gap-4">
             <span>100% Offline & Private</span>

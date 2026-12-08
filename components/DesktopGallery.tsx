@@ -28,7 +28,7 @@ const screenshots: ScreenshotItem[] = [
     description:
       "When launched, Acctx halts all data access behind a 6-digit cryptographic PIN. Supports on-screen virtual keypad or physical typing, with brute-force cooldown timers to neutralize automated dictionary attacks.",
     highlights: [
-      "Salted local key derivation",
+      "Local PIN-derived vault access",
       "Automated lockout cooldown timers",
       "Anti-shoulder surfing design",
     ],
@@ -117,130 +117,153 @@ export function DesktopGallery() {
   const current = screenshots[selectedIdx];
 
   return (
-    <section id="gallery" className="relative py-20 sm:py-28 overflow-hidden bg-[#07090e]">
+    <section id="gallery" className="relative py-20 sm:py-28 overflow-hidden bg-[#091019]">
       {/* Subtle Ambient Radial Lighting */}
       <div className="pointer-events-none absolute inset-0 -z-10 flex items-center justify-center">
-        <div className="h-137.5 w-200 rounded-full bg-emerald-500/10 blur-[160px]" />
+        <div className="h-137.5 w-200 rounded-full bg-[#C8795A]/10 blur-[160px]" />
       </div>
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3.5 py-1 text-xs font-semibold text-emerald-400 mb-4">
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-[#C8795A]/30 bg-[#C8795A]/12 px-3.5 py-1 text-xs font-semibold text-[#E09A7E] mb-4">
             <SparklesIcon size={13} />
             <span>Native Desktop UI Captures</span>
           </div>
-          <h2 className="text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+          <h2 className="text-3xl font-extrabold tracking-tight text-[#F3F0EA] sm:text-5xl">
             Inside the Desktop Vault
           </h2>
-          <p className="mt-4 text-base text-zinc-400">
+          <p className="mt-4 text-base text-slate-400">
             Real, unretouched high-resolution captures from the native Acctx binary running locally on Windows, macOS, and Linux.
           </p>
         </div>
 
-        {/* Tactile Tab Selector Strip */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-8">
-          {screenshots.map((s, idx) => {
-            const isSelected = selectedIdx === idx;
-            return (
-              <button
-                key={s.id}
-                type="button"
-                onClick={() => setSelectedIdx(idx)}
-                className={`group flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold transition-all ${
-                  isSelected
-                    ? "bg-emerald-500 text-black shadow-lg shadow-emerald-500/20"
-                    : "bg-white/3 text-zinc-400 border border-white/6 hover:bg-white/8 hover:text-white"
-                }`}
-              >
-                <span
-                  className={`flex h-4 w-4 items-center justify-center rounded text-[10px] font-mono font-bold ${
-                    isSelected ? "bg-black/20 text-black" : "bg-white/10 text-zinc-400 group-hover:text-white"
+        {/* Vertical-Tabbed Layout (MoneyMatter "Plan & Understand" Inspired) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Left Vertical Selector List */}
+          <div className="lg:col-span-4 space-y-2.5">
+            {screenshots.map((s, idx) => {
+              const isSelected = selectedIdx === idx;
+              return (
+                <button
+                  key={s.id}
+                  type="button"
+                  onClick={() => setSelectedIdx(idx)}
+                  className={`w-full text-left rounded-2xl border p-4 transition-all ${
+                    isSelected
+                      ? "border-[#C8795A]/55 bg-[#121E2D] shadow-xl"
+                      : "border-[#223349]/70 bg-[#0E1724]/50 hover:border-[#223349] hover:bg-[#121E2D]/60"
                   }`}
                 >
-                  {idx + 1}
-                </span>
-                <span>{s.shortLabel}</span>
-              </button>
-            );
-          })}
-        </div>
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2.5">
+                      <span
+                        className={`flex h-6 w-6 items-center justify-center rounded-md font-mono text-[11px] font-bold transition-colors ${
+                          isSelected
+                            ? "bg-[#C8795A] text-[#0B131E]"
+                            : "bg-[#162436] text-slate-400 border border-[#223349]"
+                        }`}
+                      >
+                        {idx + 1}
+                      </span>
+                      <span
+                        className={`text-sm font-bold ${
+                          isSelected ? "text-[#F3F0EA]" : "text-slate-300"
+                        }`}
+                      >
+                        {s.shortLabel}
+                      </span>
+                    </div>
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500">
+                      {s.category}
+                    </span>
+                  </div>
 
-        {/* Screenshot Frame Showcase */}
-        <figure className="mx-auto max-w-5xl rounded-2xl border border-white/10 bg-[#0c0e17] shadow-2xl overflow-hidden backdrop-blur-xl">
-          {/* Desktop Titlebar Mockup Header */}
-          <div className="flex items-center justify-between border-b border-white/8 bg-[#090b12] px-4 py-3">
-            <div className="flex items-center gap-2">
-              <span className="h-3 w-3 rounded-full bg-red-500/80 inline-block" />
-              <span className="h-3 w-3 rounded-full bg-yellow-500/80 inline-block" />
-              <span className="h-3 w-3 rounded-full bg-green-500/80 inline-block" />
-              <span className="ml-3 text-xs font-mono text-zinc-400 hidden sm:inline-block">
-                Acctx Desktop — {current.title}
-              </span>
-            </div>
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
+                  {isSelected && (
+                    <div className="bg-fade-in mt-3 pt-3 border-t border-[#223349] space-y-2">
+                      <p className="text-xs leading-relaxed text-slate-400">
+                        {s.description}
+                      </p>
+                      <div className="space-y-1 pt-1">
+                        {s.highlights.map((h, i) => (
+                          <div key={i} className="flex items-center gap-2 text-[11px] text-slate-300">
+                            <span className="h-1.5 w-1.5 rounded-full bg-[#6EE7B7] shrink-0" />
+                            <span>{h}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Right Screenshot Frame Showcase */}
+          <div className="lg:col-span-8">
+            <figure className="rounded-2xl border border-[#223349] bg-[#121E2D] shadow-2xl overflow-hidden backdrop-blur-xl">
+              {/* Desktop Titlebar Mockup Header */}
+              <div className="flex items-center justify-between border-b border-[#223349] bg-[#0E1724] px-4 py-3">
+                <div className="flex items-center gap-2">
+                  <span className="h-3 w-3 rounded-full bg-red-500/80 inline-block" />
+                  <span className="h-3 w-3 rounded-full bg-yellow-500/80 inline-block" />
+                  <span className="h-3 w-3 rounded-full bg-[#6EE7B7]/80 inline-block" />
+                  <span className="ml-3 text-xs font-mono text-slate-400 hidden sm:inline-block">
+                    Acctx Desktop — {current.title}
+                  </span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setIsZoomOpen(true)}
+                    className="flex items-center gap-1 rounded bg-[#121E2D] px-2.5 py-1 text-[11px] font-medium text-slate-300 border border-[#223349] hover:bg-[#162436] hover:text-[#F3F0EA] transition-colors"
+                    title="Expand Fullscreen Capture"
+                  >
+                    <span>Full Resolution</span>
+                    <span className="text-[10px] text-[#E09A7E] font-mono">↗</span>
+                  </button>
+                </div>
+              </div>
+
+              {/* Screenshot Image Container */}
+              <div
+                key={current.id}
+                className="bg-fade-in relative cursor-pointer overflow-hidden bg-black/40 group aspect-16/10 sm:aspect-16/9.5"
                 onClick={() => setIsZoomOpen(true)}
-                className="flex items-center gap-1 rounded bg-white/4 px-2.5 py-1 text-[11px] font-medium text-zinc-300 border border-white/10 hover:bg-white/10 hover:text-white transition-colors"
-                title="Expand Fullscreen Capture"
               >
-                <span>Full Resolution</span>
-                <span className="text-[10px] text-emerald-400 font-mono">↗</span>
-              </button>
-            </div>
-          </div>
+                <Image
+                  src={current.src}
+                  alt={current.alt}
+                  fill
+                  priority
+                  sizes="(max-width: 1200px) 100vw, 900px"
+                  className="object-contain object-top transition-transform duration-500 group-hover:scale-[1.015]"
+                />
+                {/* Click to expand hover hint */}
+                <div className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 transition-opacity group-hover:opacity-100 backdrop-blur-[2px]">
+                  <span className="rounded-xl border border-[#C8795A]/40 bg-[#0B131E]/90 px-4 py-2 text-xs font-semibold text-[#E09A7E] shadow-xl">
+                    Click to inspect high-resolution capture ↗
+                  </span>
+                </div>
+              </div>
 
-          {/* Screenshot Image Container */}
-          <div
-            className="relative cursor-pointer overflow-hidden bg-black/40 group aspect-16/10 sm:aspect-16/9.5"
-            onClick={() => setIsZoomOpen(true)}
-          >
-            <Image
-              src={current.src}
-              alt={current.alt}
-              fill
-              priority
-              sizes="(max-width: 1200px) 100vw, 1200px"
-              className="object-contain object-top transition-transform duration-500 group-hover:scale-[1.015]"
-            />
-            {/* Click to expand hover hint */}
-            <div className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 transition-opacity group-hover:opacity-100 backdrop-blur-[2px]">
-              <span className="rounded-xl border border-emerald-500/40 bg-[#090a0f]/90 px-4 py-2 text-xs font-semibold text-emerald-400 shadow-xl">
-                Click to inspect high-resolution capture ↗
-              </span>
-            </div>
-          </div>
-
-          {/* Caption & Feature Breakdown */}
-          <figcaption className="border-t border-white/8 bg-[#090c14] p-6 sm:p-8">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-              <div>
-                <div className="flex items-center gap-2 mb-2">
-                  <span className="rounded bg-emerald-500/10 px-2 py-0.5 text-[10px] font-bold text-emerald-400 border border-emerald-500/20 uppercase tracking-wider">
+              {/* Bottom Caption Bar */}
+              <figcaption className="border-t border-[#223349] bg-[#0E1724] px-5 py-4 flex items-center justify-between gap-4">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <span className="rounded bg-[#C8795A]/15 px-2 py-0.5 text-[10px] font-bold text-[#E09A7E] border border-[#C8795A]/30 uppercase tracking-wider shrink-0">
                     {current.category}
                   </span>
-                  <h3 className="text-base sm:text-lg font-bold text-white">
+                  <h3 className="text-sm sm:text-base font-bold text-[#F3F0EA] truncate">
                     {current.title}
                   </h3>
                 </div>
-                <p className="text-xs sm:text-sm text-zinc-400 max-w-2xl leading-relaxed">
-                  {current.description}
-                </p>
-              </div>
-
-              {/* Highlights List */}
-              <div className="flex flex-col gap-1.5 border-t border-white/6 pt-4 md:border-t-0 md:pt-0 shrink-0">
-                {current.highlights.map((h, i) => (
-                  <div key={i} className="flex items-center gap-2 text-xs text-zinc-300">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shrink-0" />
-                    <span>{h}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </figcaption>
-        </figure>
+                <span className="text-[11px] font-mono text-slate-400 shrink-0 hidden sm:inline">
+                  {selectedIdx + 1} / {screenshots.length}
+                </span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
 
         {/* Fullscreen Zoom Modal */}
         {isZoomOpen && (
@@ -249,17 +272,17 @@ export function DesktopGallery() {
             onClick={() => setIsZoomOpen(false)}
           >
             <div
-              className="relative max-h-[92vh] max-w-6xl w-full rounded-2xl border border-white/20 bg-[#090a0f] p-3 shadow-2xl overflow-hidden"
+              className="relative max-h-[92vh] max-w-6xl w-full rounded-2xl border border-[#223349] bg-[#0B131E] p-3 shadow-2xl overflow-hidden"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="flex items-center justify-between pb-3 px-2 border-b border-white/10 mb-3">
-                <span className="text-xs font-mono font-medium text-zinc-300">
+              <div className="flex items-center justify-between pb-3 px-2 border-b border-[#223349] mb-3">
+                <span className="text-xs font-mono font-medium text-slate-300">
                   {current.title} — Native Capture
                 </span>
                 <button
                   type="button"
                   onClick={() => setIsZoomOpen(false)}
-                  className="rounded-lg bg-white/10 px-3 py-1 text-xs font-bold text-white hover:bg-white/20 transition-colors"
+                  className="rounded-lg bg-[#121E2D] border border-[#223349] px-3 py-1 text-xs font-bold text-[#F3F0EA] hover:bg-[#162436] transition-colors"
                 >
                   Close ✕
                 </button>

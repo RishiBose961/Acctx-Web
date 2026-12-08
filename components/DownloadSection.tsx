@@ -1,6 +1,9 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import {
+  AndroidIcon,
   AppleIcon,
-  CheckCircle2Icon,
   DownloadIcon,
   GithubIcon,
   LinuxIcon,
@@ -59,25 +62,45 @@ interface DownloadSectionProps {
   downloads?: number;
 }
 
+const SAMPLE_TOTP_CODES = ["482 917", "914 205", "376 841"];
+
 export function DownloadSection({ downloads = 20 }: DownloadSectionProps) {
+  const [totpTick, setTotpTick] = useState(20);
+  const [codeIdx, setCodeIdx] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setTotpTick((prev) => {
+        if (prev <= 1) {
+          setCodeIdx((c) => (c + 1) % SAMPLE_TOTP_CODES.length);
+          return 30;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const totpPercent = Math.round((totpTick / 30) * 100);
+
   return (
-    <section id="download" className="relative py-20 sm:py-28 overflow-hidden bg-[#0a0c13]">
+    <section id="download" className="relative py-20 sm:py-28 overflow-hidden bg-[#091019]">
       {/* Background Glow */}
       <div className="pointer-events-none absolute inset-0 -z-10 flex items-center justify-center">
-        <div className="h-[500px] w-[700px] rounded-full bg-emerald-500/10 blur-[150px]" />
+        <div className="h-[500px] w-[700px] rounded-full bg-[#C8795A]/12 blur-[150px]" />
       </div>
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3.5 py-1 text-xs font-semibold text-emerald-400 mb-4">
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-[#C8795A]/30 bg-[#C8795A]/12 px-3.5 py-1 text-xs font-semibold text-[#E09A7E] mb-4">
             <DownloadIcon size={13} />
-            <span>Official Desktop Release</span>
+            <span>Your Next Chapter, Offline</span>
           </div>
-          <h2 className="text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
-            Download Acctx for Your Desktop
+          <h2 className="text-3xl font-extrabold tracking-tight text-[#F3F0EA] sm:text-5xl">
+            A little more peace of mind. A lot more control.
           </h2>
-          <p className="mt-4 text-base text-zinc-400">
-            Free forever, open-source, and offline. Windows, macOS, and Linux v2.1.4 are available now.
+          <p className="mt-4 text-base text-slate-400">
+            Free and open source. No account, bank login or subscription required.
           </p>
         </div>
 
@@ -88,51 +111,51 @@ export function DownloadSection({ downloads = 20 }: DownloadSectionProps) {
             return (
               <div
                 key={idx}
-                className={`relative flex flex-col justify-between rounded-2xl border p-7 transition-all duration-300 ${
+                className={`relative flex flex-col justify-between rounded-2xl border p-7 transition-all duration-300 hover:-translate-y-1 ${
                   p.available
-                    ? "border-emerald-500/30 bg-gradient-to-b from-[#141b24] to-[#0e111a] shadow-xl shadow-emerald-500/5 hover:border-emerald-500/50 hover:shadow-2xl hover:shadow-emerald-500/10"
-                    : "border-white/10 bg-[#0e111a] hover:border-white/20"
+                    ? "border-[#C8795A]/35 bg-gradient-to-b from-[#162436] to-[#121E2D] shadow-xl shadow-[#C8795A]/5 hover:border-[#C8795A]/60 hover:shadow-2xl hover:shadow-[#C8795A]/10"
+                    : "border-[#223349] bg-[#121E2D] hover:border-[#223349]"
                 }`}
               >
                 {p.available && (
-                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-emerald-500 px-3 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-black shadow-md shadow-emerald-500/20">
+                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-[#6EE7B7] px-3 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-[#0B131E] shadow-md shadow-[#6EE7B7]/20">
                     Available Now
                   </div>
                 )}
 
                 <div>
                   <div className="flex items-center justify-between mb-5">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/[0.05] border border-white/10 text-white">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#0B131E]/70 border border-[#223349] text-[#F3F0EA]">
                       <Icon size={24} />
                     </div>
                     <span className={`rounded px-2 py-0.5 text-xs font-mono ${
-                      p.available ? "bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 font-bold" : "bg-white/[0.06] text-zinc-500"
+                      p.available ? "bg-[#6EE7B7]/12 text-[#6EE7B7] border border-[#6EE7B7]/30 font-bold" : "bg-[#0B131E]/50 text-slate-500"
                     }`}>
                       {p.version}
                     </span>
                   </div>
 
-                  <h3 className="text-xl font-bold text-white">{p.name}</h3>
-                  <div className="text-xs text-zinc-400 mt-1">{p.req}</div>
+                  <h3 className="text-xl font-bold text-[#F3F0EA]">{p.name}</h3>
+                  <div className="text-xs text-slate-400 mt-1">{p.req}</div>
 
-                  <div className="my-6 space-y-2 border-y border-white/[0.06] py-4 text-xs text-zinc-300">
+                  <div className="my-6 space-y-2 border-y border-[#223349] py-4 text-xs text-slate-300">
                     <div className="flex items-center justify-between">
-                      <span className="text-zinc-500">Package Type:</span>
-                      <span className="font-medium text-white">{p.format}</span>
+                      <span className="text-slate-500">Package Type:</span>
+                      <span className="font-medium text-[#F3F0EA]">{p.format}</span>
                     </div>
                     <div className="flex items-center justify-between">
-                      <span className="text-zinc-500">File Size:</span>
-                      <span className="font-mono text-white">{p.size}</span>
+                      <span className="text-slate-500">File Size:</span>
+                      <span className="font-mono text-[#F3F0EA]">{p.size}</span>
                     </div>
                     {p.available && (
                       <div className="flex items-center justify-between">
-                        <span className="text-zinc-500">Total Downloads:</span>
-                        <span className="font-mono text-emerald-400 font-semibold">{downloads}+</span>
+                        <span className="text-slate-500">Total Downloads:</span>
+                        <span className="font-mono text-[#E09A7E] font-semibold">{downloads}+</span>
                       </div>
                     )}
                     <div className="flex items-center justify-between">
-                      <span className="text-zinc-500">Data Storage:</span>
-                      <span className="text-emerald-400 font-medium">100% Offline Vault</span>
+                      <span className="text-slate-500">Data Storage:</span>
+                      <span className="text-[#6EE7B7] font-medium">100% Offline Vault</span>
                     </div>
                   </div>
                 </div>
@@ -143,13 +166,13 @@ export function DownloadSection({ downloads = 20 }: DownloadSectionProps) {
                       href={p.downloadUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex w-full items-center justify-center gap-2 rounded-xl py-3 text-xs font-bold transition-all bg-emerald-500 text-black hover:bg-emerald-400 hover:shadow-lg hover:shadow-emerald-500/25 active:scale-95"
+                      className="flex w-full items-center justify-center gap-2 rounded-xl py-3 text-xs font-bold transition-all bg-[#C8795A] text-[#0B131E] hover:bg-[#D88A6C] hover:shadow-lg hover:shadow-[#C8795A]/25 active:scale-95"
                     >
                       <DownloadIcon size={14} className="stroke-[2.5]" />
                       <span>{p.btnLabel}</span>
                     </a>
                   ) : (
-                    <div className="flex w-full items-center justify-center gap-2 rounded-xl py-3 text-xs font-medium bg-white/[0.04] text-zinc-500 border border-white/[0.06] cursor-not-allowed">
+                    <div className="flex w-full items-center justify-center gap-2 rounded-xl py-3 text-xs font-medium bg-[#0B131E]/60 text-slate-500 border border-[#223349] cursor-not-allowed">
                       <span>{p.btnLabel}</span>
                     </div>
                   )}
@@ -158,7 +181,7 @@ export function DownloadSection({ downloads = 20 }: DownloadSectionProps) {
                     href={p.releaseUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="block text-center text-[11px] text-zinc-500 transition-colors hover:text-zinc-300"
+                    className="block text-center text-[11px] text-slate-500 transition-colors hover:text-slate-300"
                   >
                     {p.altBtn}
                   </a>
@@ -168,83 +191,146 @@ export function DownloadSection({ downloads = 20 }: DownloadSectionProps) {
           })}
         </div>
 
+        <p className="mt-6 text-center text-xs text-slate-500">
+          Packages and release details are hosted on GitHub.
+        </p>
+
         {/* Mobile Companion App for PIN Recovery */}
-        <div className="mt-12 rounded-2xl border border-emerald-500/25 bg-gradient-to-r from-[#121922] via-[#101620] to-[#0e111a] p-7 sm:p-8 shadow-xl shadow-emerald-500/5">
-          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
-            <div className="flex items-start gap-4">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400">
-                <SmartphoneIcon size={24} />
+        <div className="mt-10 relative overflow-hidden rounded-3xl border border-[#C8795A]/30 bg-gradient-to-br from-[#162436] via-[#121E2D] to-[#0B131E] p-7 sm:p-10 shadow-2xl shadow-[#C8795A]/5">
+          {/* Subtle Ambient Accent */}
+          <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#C8795A]/12 blur-[100px]" />
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            {/* Left Column: Copy, Steps & Download CTA */}
+            <div className="lg:col-span-7">
+              <div className="flex flex-wrap items-center gap-2 mb-3">
+                <span className="rounded-full bg-[#C8795A] px-3 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-[#0B131E]">
+                  Optional Companion • Android
+                </span>
+                <span className="rounded bg-[#6EE7B7]/12 border border-[#6EE7B7]/30 px-2.5 py-0.5 text-xs font-mono font-bold text-[#6EE7B7]">
+                  v1.0.1 (Latest)
+                </span>
+                <span className="text-xs text-slate-400">Android (.apk) • 118 MB</span>
               </div>
-              <div>
-                <div className="flex flex-wrap items-center gap-2 mb-1.5">
-                  <span className="rounded-full bg-emerald-500 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-black">
-                    Mobile Companion
-                  </span>
-                  <span className="rounded bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 text-xs font-mono font-bold text-emerald-400">
-                    v1.0.1 (Latest)
-                  </span>
-                  <span className="text-xs text-zinc-400">Android (.apk)</span>
-                </div>
-                <h3 className="text-xl font-bold text-white">
-                  AcctxM — Offline PIN Recovery
-                </h3>
-                <p className="mt-1.5 text-sm text-zinc-300 max-w-2xl leading-relaxed">
-                  AcctxM is the official Android companion app built exclusively for recovering a forgotten Acctx Desktop Master PIN. Because Acctx never stores your PIN or vault data in the cloud, AcctxM acts as your personal offline authenticator—pairing with your desktop vault once so you can regain access anytime without internet, accounts, or email resets.
-                </p>
 
-                <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl">
-                  <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-3">
-                    <div className="text-xs font-semibold text-emerald-400">1. QR or Key Pairing</div>
-                    <p className="mt-1 text-[11px] leading-relaxed text-zinc-400">
-                      Scan your desktop vault&apos;s pairing QR code with your camera or enter the pairing key manually.
-                    </p>
-                  </div>
-                  <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-3">
-                    <div className="text-xs font-semibold text-emerald-400">2. Multi-Vault Ready</div>
-                    <p className="mt-1 text-[11px] leading-relaxed text-zinc-400">
-                      Keep one or multiple paired desktop vaults saved locally on your phone for instant access.
-                    </p>
-                  </div>
-                  <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-3">
-                    <div className="text-xs font-semibold text-emerald-400">3. Offline TOTP Codes</div>
-                    <p className="mt-1 text-[11px] leading-relaxed text-zinc-400">
-                      Generates time-based recovery codes completely offline using local cryptographic verification.
-                    </p>
-                  </div>
-                </div>
+              <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#F3F0EA]">
+                A recovery plan. Not another account.
+              </h3>
+              <p className="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl">
+                Pair <strong className="font-semibold text-[#F3F0EA]">AcctxM</strong> before you need it. Recover a forgotten Master PIN with offline codes—no internet or email reset.
+              </p>
 
-                <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-zinc-400">
-                  <span>
-                    Package: <strong className="text-zinc-200 font-medium">Android Installer (.apk)</strong>
-                  </span>
-                  <span>
-                    File Size: <strong className="text-zinc-200 font-mono">118 MB</strong>
-                  </span>
-                  <span>
-                    Security: <strong className="text-emerald-400 font-medium">100% Offline TOTP</strong>
-                  </span>
+              {/* 3-Step Workflow */}
+              <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div className="rounded-xl border border-[#223349] bg-[#0B131E]/60 p-3.5">
+                  <div className="text-xs font-semibold text-[#E09A7E]">01. Pair once</div>
+                  <p className="mt-1 text-[11px] leading-relaxed text-slate-400">
+                    Scan the QR code or enter the pairing key manually.
+                  </p>
                 </div>
+                <div className="rounded-xl border border-[#223349] bg-[#0B131E]/60 p-3.5">
+                  <div className="text-xs font-semibold text-[#E09A7E]">02. Keep vaults ready</div>
+                  <p className="mt-1 text-[11px] leading-relaxed text-slate-400">
+                    Save one or multiple paired desktop vaults on your phone.
+                  </p>
+                </div>
+                <div className="rounded-xl border border-[#223349] bg-[#0B131E]/60 p-3.5">
+                  <div className="text-xs font-semibold text-[#6EE7B7]">03. Recover offline</div>
+                  <p className="mt-1 text-[11px] leading-relaxed text-slate-400">
+                    Generate time-based recovery codes completely offline.
+                  </p>
+                </div>
+              </div>
+
+              {/* Store-style Download CTA + Release Notes */}
+              <div className="mt-7 flex flex-wrap items-center gap-4">
+                <a
+                  href="https://github.com/RishiBose961/Acctx-Mobile/releases/download/Acctxm101/application-72b161e5-8ea1-471b-b02a-1ed17371222a.apk"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-3 rounded-xl bg-[#C8795A] px-5 py-3 text-[#0B131E] transition-all hover:bg-[#D88A6C] hover:shadow-lg hover:shadow-[#C8795A]/25 active:scale-95"
+                >
+                  <AndroidIcon size={20} />
+                  <div className="text-left leading-tight">
+                    <div className="text-[10px] font-semibold uppercase tracking-wider opacity-80">
+                      Available for Android
+                    </div>
+                    <div className="text-xs font-extrabold">
+                      Get AcctxM (.apk)
+                    </div>
+                  </div>
+                </a>
+
+                <a
+                  href="https://github.com/RishiBose961/Acctx-Mobile/releases/tag/Acctxm101"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-xl border border-[#223349] bg-[#0B131E]/70 px-4 py-3 text-xs font-semibold text-slate-200 transition-colors hover:border-[#C8795A]/40 hover:bg-[#162436]"
+                >
+                  <GithubIcon size={15} />
+                  <span>Release Notes</span>
+                </a>
               </div>
             </div>
 
-            <div className="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end gap-2.5 shrink-0">
-              <a
-                href="https://github.com/RishiBose961/Acctx-Mobile/releases/download/Acctxm101/application-72b161e5-8ea1-471b-b02a-1ed17371222a.apk"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 rounded-xl px-6 py-3 text-xs font-bold transition-all bg-emerald-500 text-black hover:bg-emerald-400 hover:shadow-lg hover:shadow-emerald-500/25 active:scale-95"
-              >
-                <DownloadIcon size={14} className="stroke-[2.5]" />
-                <span>Download AcctxM (.apk)</span>
-              </a>
-              <a
-                href="https://github.com/RishiBose961/Acctx-Mobile/releases/tag/Acctxm101"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-center text-[11px] text-zinc-400 transition-colors hover:text-zinc-200"
-              >
-                View Release Notes & Details
-              </a>
+            {/* Right Column: Mobile App UI Preview Mockup */}
+            <div className="lg:col-span-5 flex justify-center">
+              <div className="relative w-full max-w-[270px] rounded-[2.4rem] border-[6px] border-[#223349] bg-[#091019] p-3.5 shadow-2xl shadow-black/70">
+                {/* Phone Speaker / Notch */}
+                <div className="mx-auto mb-3.5 h-1.5 w-16 rounded-full bg-[#223349]" />
+
+                {/* App Header */}
+                <div className="flex items-center justify-between pb-3 border-b border-[#223349]">
+                  <div className="flex items-center gap-2">
+                    <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#C8795A]/15 text-[#E09A7E]">
+                      <ShieldIcon size={14} />
+                    </div>
+                    <div>
+                      <div className="text-xs font-bold text-[#F3F0EA] leading-none">AcctxM</div>
+                      <div className="text-[9px] text-slate-400 mt-0.5">PIN Recovery</div>
+                    </div>
+                  </div>
+                  <span className="rounded-full bg-[#6EE7B7]/12 border border-[#6EE7B7]/30 px-2 py-0.5 text-[9px] font-semibold text-[#6EE7B7]">
+                    Offline
+                  </span>
+                </div>
+
+                {/* Paired Desktop Vault Card */}
+                <div className="mt-3.5 rounded-2xl border border-[#C8795A]/30 bg-gradient-to-b from-[#162436] to-[#121E2D] p-3.5">
+                  <div className="flex items-center justify-between text-[10px]">
+                    <span className="font-semibold text-slate-200">Desktop Vault #1</span>
+                    <span className="text-[#6EE7B7] font-mono">{totpTick}s</span>
+                  </div>
+                  <div className="mt-2.5 text-center font-mono text-2xl font-extrabold tracking-[0.22em] text-[#F3F0EA]">
+                    {SAMPLE_TOTP_CODES[codeIdx]}
+                  </div>
+                  <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-[#091019]">
+                    <div
+                      className="h-full rounded-full bg-[#C8795A] transition-all duration-700"
+                      style={{ width: `${totpPercent}%` }}
+                    />
+                  </div>
+                  <div className="mt-2 flex items-center justify-between text-[9px] text-slate-400">
+                    <span>Refreshes every 30s</span>
+                    <span className="text-[#6EE7B7]">Ready</span>
+                  </div>
+                </div>
+
+                {/* Secondary Vault Preview */}
+                <div className="mt-2.5 rounded-xl border border-[#223349] bg-[#121E2D]/60 px-3 py-2.5 flex items-center justify-between">
+                  <div>
+                    <div className="text-[10px] font-medium text-slate-300">Work Laptop Vault</div>
+                    <div className="text-[9px] text-slate-500">Paired via QR Code</div>
+                  </div>
+                  <LockIcon size={13} className="text-slate-500" />
+                </div>
+
+                {/* Bottom Action Pill */}
+                <div className="mt-3.5 flex items-center justify-center gap-1.5 rounded-xl bg-[#C8795A]/15 border border-[#C8795A]/30 py-2 text-[10px] font-bold text-[#E09A7E]">
+                  <SmartphoneIcon size={12} />
+                  <span>Scan Desktop QR to Pair</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>

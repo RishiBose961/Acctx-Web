@@ -1,13 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --background: #090a0f;
-  --foreground: #f3f4f6;
-  --card: #11131a;
-  --card-border: rgba(255, 255, 255, 0.08);
-  --primary: #10b981;
-  --primary-glow: rgba(16, 185, 129, 0.25);
-  --accent: #3b82f6;
+  --background: #0B131E;
+  --foreground: #F3F0EA;
+  --card: #121E2D;
+  --card-border: rgba(34, 51, 73, 0.85);
+  --primary: #C8795A;
+  --primary-glow: rgba(200, 121, 90, 0.25);
+  --accent: #6EE7B7;
 }
 
 @theme inline {
@@ -30,28 +30,28 @@ body {
 }
 
 ::selection {
-  background-color: #10b981;
-  color: #000000;
+  background-color: #C8795A;
+  color: #0B131E;
 }
 
 /* Custom background mesh */
 .bg-mesh {
   background-image: 
-    radial-gradient(at 10% 20%, rgba(16, 185, 129, 0.12) 0px, transparent 50%),
-    radial-gradient(at 90% 10%, rgba(59, 130, 246, 0.12) 0px, transparent 50%),
-    radial-gradient(at 50% 80%, rgba(139, 92, 246, 0.08) 0px, transparent 50%);
+    radial-gradient(at 10% 20%, rgba(200, 121, 90, 0.12) 0px, transparent 50%),
+    radial-gradient(at 90% 10%, rgba(110, 231, 183, 0.08) 0px, transparent 50%),
+    radial-gradient(at 50% 80%, rgba(34, 51, 73, 0.18) 0px, transparent 50%);
 }
 
 .bg-radial-hero {
-  background: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(16, 185, 129, 0.25), transparent);
+  background: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(200, 121, 90, 0.22), transparent);
 }
 
 /* Glassmorphism */
 .glass-panel {
-  background: rgba(17, 19, 26, 0.75);
+  background: rgba(18, 30, 45, 0.78);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(34, 51, 73, 0.85);
 }
 
 .glass-panel-hover {
@@ -59,10 +59,10 @@ body {
 }
 
 .glass-panel-hover:hover {
-  background: rgba(23, 27, 38, 0.85);
-  border-color: rgba(16, 185, 129, 0.3);
+  background: rgba(22, 36, 54, 0.88);
+  border-color: rgba(200, 121, 90, 0.35);
   transform: translateY(-2px);
-  box-shadow: 0 12px 30px -10px rgba(16, 185, 129, 0.15);
+  box-shadow: 0 12px 30px -10px rgba(200, 121, 90, 0.16);
 }
 
 /* Shimmer Button Effect */
@@ -100,6 +100,93 @@ body {
   animation: float 5s ease-in-out infinite;
 }
 
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 7s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: floatSlow 8.5s ease-in-out infinite reverse;
+}
+
+/* Spendee-style staggered entrance */
+@keyframes lpRise {
+  0% {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-lp-rise {
+  animation: lpRise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.rise-delay-1 {
+  animation-delay: 80ms;
+}
+
+.rise-delay-2 {
+  animation-delay: 160ms;
+}
+
+.rise-delay-3 {
+  animation-delay: 240ms;
+}
+
+.rise-delay-4 {
+  animation-delay: 320ms;
+}
+
+/* Animated dashed packet trail */
+@keyframes packetDash {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+
+.animate-packet-dash {
+  animation: packetDash 1.6s linear infinite;
+}
+
+/* Linear wireframe stroke draw */
+@keyframes wireDraw {
+  from {
+    stroke-dashoffset: 600;
+    opacity: 0.25;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+.animate-wire-draw {
+  stroke-dasharray: 600;
+  animation: wireDraw 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Subtle dot-matrix & isometric surface backdrops */
+.bg-dot-matrix {
+  background-image: radial-gradient(rgba(148, 163, 184, 0.16) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.bg-fade-in {
+  animation: lpRise 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
 /* Pulse Glow */
 @keyframes pulseGlow {
   0%, 100% {
@@ -122,16 +209,16 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #090a0f;
+  background: #0B131E;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1f2430;
+  background: #223349;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #2e3646;
+  background: #304765;
 }
 
 /* Accessibility & Low-Spec Device Fallback: Disable all animations for reduced-motion */
