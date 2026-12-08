@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { type CSSProperties, useEffect, useRef, useState } from "react";
 import {
   AppleIcon,
   CheckIcon,
@@ -27,6 +27,19 @@ interface PlatformInfo {
 interface HeroProps {
   downloads?: number;
 }
+
+// Deterministic particle layout so SSR and client hydration always match cleanly
+const HERO_SNOW_FLAKES = Array.from({ length: 34 }, (_, i) => {
+  const n = i + 1;
+  return {
+    x: `${((n * 37) % 94) + 3}%`,
+    s: `${(2.5 + ((n * 7) % 6) * 0.45).toFixed(2)}px`,
+    o: (0.26 + ((n * 11) % 7) * 0.06).toFixed(2),
+    d: `${12 + ((n * 5) % 9)}s`,
+    w: `-${((n * 3.7) % 18).toFixed(1)}s`,
+    sway: `${(i % 2 === 0 ? 1 : -1) * (8 + ((n * 3) % 10))}px`,
+  };
+});
 
 export function Hero({ downloads = 20 }: HeroProps) {
   const [platform, setPlatform] = useState<PlatformInfo>({
@@ -132,20 +145,45 @@ export function Hero({ downloads = 20 }: HeroProps) {
   return (
     <section
       ref={heroRef}
-      className="relative overflow-x-clip pt-8 pb-16 sm:pt-12 sm:pb-20 lg:py-20"
+      className="relative isolate overflow-x-clip pt-8 pb-16 sm:pt-12 sm:pb-20 lg:py-20"
     >
       {/* Static Radial Glow (Zero Blur Filter Pass on Scroll) */}
-      <div className="pointer-events-none absolute inset-0 -z-10 flex items-center justify-center overflow-hidden">
+      <div className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center overflow-hidden">
         <div
-          className="h-[620px] w-[780px]"
+          className="h-full w-full max-w-[820px]"
           style={{
             background:
-              "radial-gradient(ellipse 55% 50% at 50% 50%, rgba(200, 121, 90, 0.16), transparent 72%)",
+              "radial-gradient(ellipse 65% 50% at 50% 42%, rgba(200, 121, 90, 0.16), transparent 72%)",
           }}
         />
       </div>
 
-      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      {/* Subtle Hero-Scoped Falling Snow (pure CSS GPU transform, pauses when scrolled past) */}
+      <div
+        aria-hidden="true"
+        className={`hero-snow z-0 ${isHeroVisible ? "" : "hero-snow-paused"}`}
+      >
+        {HERO_SNOW_FLAKES.map((flake, idx) => (
+          <span
+            key={idx}
+            className="hero-snow-flake"
+            style={
+              {
+                "--x": flake.x,
+                "--s": flake.s,
+                "--o": flake.o,
+                "--d": flake.d,
+                "--w": flake.w,
+                "--sway": flake.sway,
+              } as CSSProperties
+            }
+          >
+            <span className="hero-snow-dot" />
+          </span>
+        ))}
+      </div>
+
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
           {/* LEFT COLUMN: Headline + Action CTAs */}
           <div className="lg:col-span-6 text-center lg:text-left relative z-20">
@@ -182,7 +220,7 @@ export function Hero({ downloads = 20 }: HeroProps) {
                       href={platform.downloadUrl}
                       target={platform.available ? "_blank" : undefined}
                       rel={platform.available ? "noopener noreferrer" : undefined}
-                      className={`group relative flex items-center justify-center gap-3.5 rounded-xl px-6 py-3.5 text-sm sm:text-base font-bold shadow-xl transition-transform active:scale-95 ${
+                      className={`group relative flex max-w-full items-center justify-center gap-3 sm:gap-3.5 rounded-xl px-5 sm:px-6 py-3.5 text-sm sm:text-base font-bold shadow-xl transition-transform active:scale-95 ${
                         platform.available
                           ? "bg-linear-to-r from-[#C8795A] to-[#D88A6C] text-[#0B131E] shadow-[#C8795A]/25 hover:from-[#D88A6C] hover:to-[#E09A7E] hover:shadow-2xl hover:shadow-[#C8795A]/35"
                           : "bg-[#121E2D] text-[#F3F0EA] border border-[#223349] hover:bg-[#162436]"
@@ -327,7 +365,7 @@ export function Hero({ downloads = 20 }: HeroProps) {
 
               {/* Social Proof & Trust Row (Lower z-index than CTA dropdown) */}
               <div className="relative z-10 mt-6 space-y-4">
-                <div className="flex items-center justify-center lg:justify-start gap-2 text-xs font-medium text-slate-400">
+                <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-2 gap-y-1 text-xs font-medium text-slate-400">
                   <span className="flex h-2 w-2 rounded-full bg-[#6EE7B7]" />
                   <span>
                     <strong className="text-[#F3F0EA] font-semibold">{downloads}+</strong> downloads on GitHub

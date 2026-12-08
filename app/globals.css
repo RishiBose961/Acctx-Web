@@ -187,6 +187,61 @@ body {
   animation: pulseGlow 4s ease-in-out infinite;
 }
 
+/* MoneyMatter-inspired Hero Snowfall (pure CSS GPU transform, hero-scoped) */
+.hero-snow {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+}
+
+.hero-snow-flake {
+  position: absolute;
+  top: -8px;
+  left: var(--x);
+  animation: heroSnowFall var(--d) linear var(--w) infinite;
+}
+
+.hero-snow-dot {
+  display: block;
+  width: var(--s);
+  height: var(--s);
+  border-radius: 9999px;
+  background: #F3F0EA;
+  opacity: var(--o);
+  animation: heroSnowSway calc(var(--d) / 4) ease-in-out var(--w) infinite alternate;
+}
+
+@keyframes heroSnowFall {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, calc(100cqh + 16px), 0);
+  }
+}
+
+@keyframes heroSnowSway {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(var(--sway), 0, 0);
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-snow-flake:nth-child(2n) {
+    display: none;
+  }
+}
+
+.hero-snow-paused .hero-snow-flake,
+.hero-snow-paused .hero-snow-dot {
+  animation-play-state: paused;
+}
+
 /* Smooth custom scrollbars */
 ::-webkit-scrollbar {
   width: 8px;
@@ -207,6 +262,10 @@ body {
 
 /* Accessibility & Low-Spec Device Fallback: Disable all animations for reduced-motion */
 @media (prefers-reduced-motion: reduce) {
+  .hero-snow {
+    display: none;
+  }
+
   *,
   *::before,
   *::after {
