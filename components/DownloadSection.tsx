@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   AndroidIcon,
   AppleIcon,
@@ -65,10 +65,26 @@ interface DownloadSectionProps {
 const SAMPLE_TOTP_CODES = ["482 917", "914 205", "376 841"];
 
 export function DownloadSection({ downloads = 20 }: DownloadSectionProps) {
+  const sectionRef = useRef<HTMLElement>(null);
   const [totpTick, setTotpTick] = useState(20);
   const [codeIdx, setCodeIdx] = useState(0);
+  const [inView, setInView] = useState(false);
 
   useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setInView(entry.isIntersecting);
+      },
+      { threshold: 0.08 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!inView) return;
     const timer = setInterval(() => {
       setTotpTick((prev) => {
         if (prev <= 1) {
@@ -79,12 +95,10 @@ export function DownloadSection({ downloads = 20 }: DownloadSectionProps) {
       });
     }, 1000);
     return () => clearInterval(timer);
-  }, []);
-
-  const totpPercent = Math.round((totpTick / 30) * 100);
+  }, [inView]);
 
   return (
-    <section id="download" className="relative py-20 sm:py-28 overflow-hidden bg-[#091019]">
+    <section ref={sectionRef} id="download" className="relative py-20 sm:py-28 overflow-hidden bg-[#091019]">
       {/* Background Glow */}
       <div className="pointer-events-none absolute inset-0 -z-10 flex items-center justify-center">
         <div className="h-[500px] w-[700px] rounded-full bg-[#C8795A]/12 blur-[150px]" />
@@ -111,7 +125,7 @@ export function DownloadSection({ downloads = 20 }: DownloadSectionProps) {
             return (
               <div
                 key={idx}
-                className={`relative flex flex-col justify-between rounded-2xl border p-7 transition-all duration-300 hover:-translate-y-1 ${
+                className={`relative flex flex-col justify-between rounded-2xl border p-7 transition-transform duration-300 hover:-translate-y-1 ${
                   p.available
                     ? "border-[#C8795A]/35 bg-gradient-to-b from-[#162436] to-[#121E2D] shadow-xl shadow-[#C8795A]/5 hover:border-[#C8795A]/60 hover:shadow-2xl hover:shadow-[#C8795A]/10"
                     : "border-[#223349] bg-[#121E2D] hover:border-[#223349]"
@@ -129,7 +143,7 @@ export function DownloadSection({ downloads = 20 }: DownloadSectionProps) {
                       <Icon size={24} />
                     </div>
                     <span className={`rounded px-2 py-0.5 text-xs font-mono ${
-                      p.available ? "bg-[#6EE7B7]/12 text-[#6EE7B7] border border-[#6EE7B7]/30 font-bold" : "bg-[#0B131E]/50 text-slate-500"
+                      p.available ? "bg-[#6EE7B7]/12 text-[#6EE7B7] border border-[#6EE7B7]/30 font-bold" : "bg-[#0B131E]/50 text-slate-400"
                     }`}>
                       {p.version}
                     </span>
@@ -140,21 +154,21 @@ export function DownloadSection({ downloads = 20 }: DownloadSectionProps) {
 
                   <div className="my-6 space-y-2 border-y border-[#223349] py-4 text-xs text-slate-300">
                     <div className="flex items-center justify-between">
-                      <span className="text-slate-500">Package Type:</span>
+                      <span className="text-slate-400">Package Type:</span>
                       <span className="font-medium text-[#F3F0EA]">{p.format}</span>
                     </div>
                     <div className="flex items-center justify-between">
-                      <span className="text-slate-500">File Size:</span>
+                      <span className="text-slate-400">File Size:</span>
                       <span className="font-mono text-[#F3F0EA]">{p.size}</span>
                     </div>
                     {p.available && (
                       <div className="flex items-center justify-between">
-                        <span className="text-slate-500">Total Downloads:</span>
+                        <span className="text-slate-400">Total Downloads:</span>
                         <span className="font-mono text-[#E09A7E] font-semibold">{downloads}+</span>
                       </div>
                     )}
                     <div className="flex items-center justify-between">
-                      <span className="text-slate-500">Data Storage:</span>
+                      <span className="text-slate-400">Data Storage:</span>
                       <span className="text-[#6EE7B7] font-medium">100% Offline Vault</span>
                     </div>
                   </div>
@@ -166,13 +180,13 @@ export function DownloadSection({ downloads = 20 }: DownloadSectionProps) {
                       href={p.downloadUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex w-full items-center justify-center gap-2 rounded-xl py-3 text-xs font-bold transition-all bg-[#C8795A] text-[#0B131E] hover:bg-[#D88A6C] hover:shadow-lg hover:shadow-[#C8795A]/25 active:scale-95"
+                      className="flex w-full items-center justify-center gap-2 rounded-xl py-3 text-xs font-bold transition-transform bg-[#C8795A] text-[#0B131E] hover:bg-[#D88A6C] hover:shadow-lg hover:shadow-[#C8795A]/25 active:scale-95"
                     >
                       <DownloadIcon size={14} className="stroke-[2.5]" />
                       <span>{p.btnLabel}</span>
                     </a>
                   ) : (
-                    <div className="flex w-full items-center justify-center gap-2 rounded-xl py-3 text-xs font-medium bg-[#0B131E]/60 text-slate-500 border border-[#223349] cursor-not-allowed">
+                    <div className="flex w-full items-center justify-center gap-2 rounded-xl py-3 text-xs font-medium bg-[#0B131E]/60 text-slate-400 border border-[#223349] cursor-not-allowed">
                       <span>{p.btnLabel}</span>
                     </div>
                   )}
@@ -181,7 +195,7 @@ export function DownloadSection({ downloads = 20 }: DownloadSectionProps) {
                     href={p.releaseUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="block text-center text-[11px] text-slate-500 transition-colors hover:text-slate-300"
+                    className="block text-center text-[11px] text-slate-400 transition-colors hover:text-slate-300"
                   >
                     {p.altBtn}
                   </a>
@@ -191,7 +205,7 @@ export function DownloadSection({ downloads = 20 }: DownloadSectionProps) {
           })}
         </div>
 
-        <p className="mt-6 text-center text-xs text-slate-500">
+        <p className="mt-6 text-center text-xs text-slate-400">
           Packages and release details are hosted on GitHub.
         </p>
 
@@ -248,11 +262,11 @@ export function DownloadSection({ downloads = 20 }: DownloadSectionProps) {
                   href="https://github.com/RishiBose961/Acctx-Mobile/releases/download/Acctxm101/application-72b161e5-8ea1-471b-b02a-1ed17371222a.apk"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-3 rounded-xl bg-[#C8795A] px-5 py-3 text-[#0B131E] transition-all hover:bg-[#D88A6C] hover:shadow-lg hover:shadow-[#C8795A]/25 active:scale-95"
+                  className="inline-flex items-center gap-3 rounded-xl bg-[#C8795A] px-5 py-3 text-[#0B131E] transition-transform hover:bg-[#D88A6C] hover:shadow-lg hover:shadow-[#C8795A]/25 active:scale-95"
                 >
                   <AndroidIcon size={20} />
                   <div className="text-left leading-tight">
-                    <div className="text-[10px] font-semibold uppercase tracking-wider opacity-80">
+                    <div className="text-[10px] font-bold uppercase tracking-wider text-[#0B131E]">
                       Available for Android
                     </div>
                     <div className="text-xs font-extrabold">
@@ -306,8 +320,8 @@ export function DownloadSection({ downloads = 20 }: DownloadSectionProps) {
                   </div>
                   <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-[#091019]">
                     <div
-                      className="h-full rounded-full bg-[#C8795A] transition-all duration-700"
-                      style={{ width: `${totpPercent}%` }}
+                      className="h-full w-full origin-left rounded-full bg-[#C8795A] transition-transform duration-700"
+                      style={{ transform: `scaleX(${totpTick / 30})` }}
                     />
                   </div>
                   <div className="mt-2 flex items-center justify-between text-[9px] text-slate-400">
@@ -320,9 +334,9 @@ export function DownloadSection({ downloads = 20 }: DownloadSectionProps) {
                 <div className="mt-2.5 rounded-xl border border-[#223349] bg-[#121E2D]/60 px-3 py-2.5 flex items-center justify-between">
                   <div>
                     <div className="text-[10px] font-medium text-slate-300">Work Laptop Vault</div>
-                    <div className="text-[9px] text-slate-500">Paired via QR Code</div>
+                    <div className="text-[9px] text-slate-400">Paired via QR Code</div>
                   </div>
-                  <LockIcon size={13} className="text-slate-500" />
+                  <LockIcon size={13} className="text-slate-400" />
                 </div>
 
                 {/* Bottom Action Pill */}

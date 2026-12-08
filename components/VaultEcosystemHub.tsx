@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   BarChart3Icon,
   CheckIcon,
@@ -142,11 +142,26 @@ function ModuleIcon({ id }: { id: string }) {
 }
 
 export function VaultEcosystemHub() {
+  const sectionRef = useRef<HTMLElement>(null);
   const [activeId, setActiveId] = useState<string>("pdf");
   const [autoCycle, setAutoCycle] = useState<boolean>(true);
+  const [inView, setInView] = useState<boolean>(false);
 
   useEffect(() => {
-    if (!autoCycle) return;
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setInView(entry.isIntersecting);
+      },
+      { threshold: 0.1 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!autoCycle || !inView) return;
     const timer = setInterval(() => {
       setActiveId((prev) => {
         const idx = MODULES.findIndex((m) => m.id === prev);
@@ -154,7 +169,7 @@ export function VaultEcosystemHub() {
       });
     }, 3800);
     return () => clearInterval(timer);
-  }, [autoCycle]);
+  }, [autoCycle, inView]);
 
   const activeModule = MODULES.find((m) => m.id === activeId) ?? MODULES[0];
 
@@ -164,7 +179,7 @@ export function VaultEcosystemHub() {
   };
 
   return (
-    <section className="relative border-t border-[#223349] bg-[#0E1724] py-20 sm:py-28 overflow-hidden">
+    <section ref={sectionRef} className="relative border-t border-[#223349] bg-[#0E1724] py-20 sm:py-28 overflow-hidden">
       {/* Subtle dot-matrix surface */}
       <div className="pointer-events-none absolute inset-0 bg-dot-matrix opacity-40" />
 
@@ -205,9 +220,8 @@ export function VaultEcosystemHub() {
                       stroke={isSelected ? "#C8795A" : "#223349"}
                       strokeWidth={isSelected ? "2" : "1.25"}
                       strokeDasharray="5 5"
-                      className={isSelected ? "animate-packet-dash transition-colors duration-300" : "transition-colors duration-300"}
                     />
-                    {isSelected && (
+                    {isSelected && inView && (
                       <circle r="3.5" fill="#6EE7B7" className="drop-shadow-[0_0_6px_rgba(110,231,183,0.9)]">
                         <animateMotion
                           dur="1.7s"
@@ -299,7 +313,7 @@ export function VaultEcosystemHub() {
                       fill={isSelected ? "#1B2C42" : "#121E2D"}
                       stroke={isSelected ? "#C8795A" : "#334A66"}
                       strokeWidth={isSelected ? "1.6" : "1.15"}
-                      className="transition-colors duration-200 group-hover:stroke-[#D88A6C]"
+                      className="group-hover:stroke-[#D88A6C]"
                     />
                     {/* Island Thickness */}
                     <polygon
@@ -321,7 +335,7 @@ export function VaultEcosystemHub() {
                       x={m.cx}
                       y={m.cy + 4}
                       textAnchor="middle"
-                      className={`text-[11.5px] font-semibold transition-colors ${
+                      className={`text-[11.5px] font-semibold ${
                         isSelected ? "fill-[#F3F0EA]" : "fill-slate-300 group-hover:fill-[#F3F0EA]"
                       }`}
                     >
@@ -378,7 +392,7 @@ export function VaultEcosystemHub() {
                 key={m.id}
                 type="button"
                 onClick={() => handleSelect(m.id)}
-                className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-all ${
+                className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-transform active:scale-95 ${
                   isSelected
                     ? "bg-[#C8795A] text-[#0B131E] shadow-lg shadow-[#C8795A]/20"
                     : "border border-[#223349] bg-[#121E2D]/80 text-slate-300 hover:border-[#C8795A]/45 hover:text-[#F3F0EA]"

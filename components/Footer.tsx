@@ -142,7 +142,7 @@ export function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-500">
+        <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-400">
           <div>© 2026 Acctx. Released under the MIT Open Source License.</div>
           <div className="flex items-center gap-4">
             <span>100% Offline & Private</span>

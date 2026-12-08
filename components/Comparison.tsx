@@ -83,7 +83,7 @@ export function Comparison() {
                 <th className="py-4 px-6 font-bold text-[#E09A7E] bg-[#C8795A]/12 border-x border-[#C8795A]/25">
                   <div className="flex items-center gap-2">
                     <span>Acctx</span>
-                    <span className="rounded bg-[#C8795A]/20 px-2 py-0.5 text-[10px] font-bold text-[#E09A7E]">
+                    <span className="rounded bg-[#C8795A] px-2 py-0.5 text-[10px] font-bold text-[#0B131E]">
                       Recommended
                     </span>
                   </div>
@@ -106,7 +106,7 @@ export function Comparison() {
                           <span>Included</span>
                         </div>
                       ) : (
-                        <span className="text-slate-500">—</span>
+                        <span className="text-slate-400">—</span>
                       )
                     ) : (
                       <span className="text-[#6EE7B7]">{row.acctx}</span>
@@ -122,7 +122,7 @@ export function Comparison() {
                           <span>Yes</span>
                         </div>
                       ) : (
-                        <span className="text-rose-400/80">✕ No</span>
+                        <span className="text-rose-300">✕ No</span>
                       )
                     ) : (
                       <span>{row.cloud}</span>
@@ -138,7 +138,7 @@ export function Comparison() {
                           <span>Yes</span>
                         </div>
                       ) : (
-                        <span className="text-rose-400/80">✕ Manual only</span>
+                        <span className="text-rose-300">✕ Manual only</span>
                       )
                     ) : (
                       <span>{row.spreadsheets}</span>
@@ -150,7 +150,7 @@ export function Comparison() {
           </table>
         </div>
 
-        <p className="mt-4 text-center text-xs text-slate-500">
+        <p className="mt-4 text-center text-xs text-slate-400">
           Category-level overview; not a product-by-product audit. Features, pricing, and privacy practices vary by provider and setup.
         </p>
       </div>

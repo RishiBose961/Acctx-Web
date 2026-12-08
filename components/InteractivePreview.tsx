@@ -165,7 +165,7 @@ export function InteractivePreview() {
             <button
               type="button"
               onClick={() => setPipelineRunKey((k) => k + 1)}
-              className="rounded-lg border border-[#223349] bg-[#121E2D] px-3 py-1.5 text-xs font-semibold text-slate-200 hover:border-[#C8795A]/50 hover:text-[#F3F0EA] transition-colors active:scale-95"
+              className="rounded-lg border border-[#223349] bg-[#121E2D] px-3 py-1.5 text-xs font-semibold text-slate-200 hover:border-[#C8795A]/50 hover:text-[#F3F0EA] transition-transform active:scale-95"
             >
               ↻ Replay Flow
             </button>
@@ -181,17 +181,21 @@ export function InteractivePreview() {
               ].map((src, i) => (
                 <div
                   key={i}
-                  className={`flex items-center justify-between rounded-xl border px-3.5 py-2.5 text-xs transition-all duration-500 ${
+                  className={`flex items-center justify-between rounded-xl border px-3.5 py-2.5 text-xs ${
                     src.active
                       ? "border-[#C8795A]/40 bg-[#121E2D]"
-                      : "border-[#223349] bg-[#0B131E]/60 opacity-60"
+                      : "border-[#223349] bg-[#0B131E]"
                   }`}
                 >
                   <div>
-                    <div className="font-semibold text-[#F3F0EA]">{src.name}</div>
+                    <div className={`font-semibold ${src.active ? "text-[#F3F0EA]" : "text-slate-300"}`}>{src.name}</div>
                     <div className="text-[10px] text-slate-400 font-mono">{src.meta}</div>
                   </div>
-                  <span className="h-2 w-2 rounded-full bg-[#C8795A] animate-pulse" />
+                  <span
+                    className={`h-2 w-2 rounded-full ${
+                      src.active ? "bg-[#C8795A] animate-pulse" : "bg-slate-600"
+                    }`}
+                  />
                 </div>
               ))}
             </div>
@@ -213,12 +217,12 @@ export function InteractivePreview() {
                   return (
                     <div
                       key={item.step}
-                      className={`flex items-center justify-between rounded-lg border px-3 py-2 transition-all duration-300 ${
+                      className={`flex items-center justify-between rounded-lg border px-3 py-2 ${
                         done
-                          ? "border-[#6EE7B7]/30 bg-[#6EE7B7]/10 text-[#6EE7B7]"
+                          ? "border-[#6EE7B7]/30 bg-[#0F2426] text-[#6EE7B7]"
                           : working
-                          ? "border-[#C8795A]/50 bg-[#C8795A]/12 text-[#E09A7E]"
-                          : "border-[#223349] bg-[#0B131E]/60 text-slate-500"
+                          ? "border-[#C8795A]/50 bg-[#23212A] text-[#E09A7E]"
+                          : "border-[#223349] bg-[#0B131E] text-slate-300"
                       }`}
                     >
                       <span className="font-medium truncate pr-2">{item.label}</span>
@@ -276,10 +280,10 @@ export function InteractivePreview() {
               key={tab.id}
               type="button"
               onClick={() => setActiveTab(tab.id as TabType)}
-              className={`rounded-lg px-4 py-2 text-xs sm:text-sm font-semibold transition-all ${
+              className={`rounded-lg px-4 py-2 text-xs sm:text-sm font-semibold transition-transform active:scale-95 ${
                 activeTab === tab.id
                   ? "bg-[#C8795A] text-[#0B131E] shadow-lg shadow-[#C8795A]/20"
-                  : "bg-[#121E2D]/70 text-slate-400 border border-[#223349] hover:bg-[#162436] hover:text-[#F3F0EA]"
+                  : "bg-[#121E2D]/70 text-slate-300 border border-[#223349] hover:bg-[#162436] hover:text-[#F3F0EA]"
               }`}
             >
               {tab.label}
@@ -288,7 +292,7 @@ export function InteractivePreview() {
         </div>
 
         {/* Desktop App Window Mockup */}
-        <div className="mx-auto max-w-5xl rounded-2xl border border-[#223349] bg-[#121E2D] shadow-2xl overflow-hidden backdrop-blur-xl">
+        <div className="mx-auto max-w-5xl rounded-2xl border border-[#223349] bg-[#121E2D] shadow-2xl overflow-hidden">
           {/* Desktop Titlebar */}
           <div className="flex items-center justify-between border-b border-[#223349] bg-[#0E1724] px-4 py-3">
             <div className="flex items-center gap-2">
@@ -324,7 +328,7 @@ export function InteractivePreview() {
                     >
                       {isPrivacyMasked ? <EyeOffIcon size={14} className="text-[#E09A7E]" /> : <EyeIcon size={14} />}
                     </button>
-                    <span className="text-[10px] text-slate-500">(Click eye to test privacy mask)</span>
+                    <span className="text-[10px] text-slate-400">(Click eye to test privacy mask)</span>
                   </div>
                   <div className="mt-1 text-3xl sm:text-4xl font-extrabold text-[#F3F0EA] tracking-tight">
                     {isPrivacyMasked ? (
@@ -349,7 +353,7 @@ export function InteractivePreview() {
                   <div className="mt-2 text-2xl font-bold text-[#6EE7B7] font-mono">
                     {isPrivacyMasked ? "••••" : `+$${animatedIncome.toLocaleString("en-US")}.00`}
                   </div>
-                  <span className="text-[11px] text-slate-500">2 active income sources</span>
+                  <span className="text-[11px] text-slate-400">2 active income sources</span>
                 </div>
 
                 <div className="rounded-xl border border-[#223349] bg-[#0E1724]/80 p-4">
@@ -357,7 +361,7 @@ export function InteractivePreview() {
                   <div className="mt-2 text-2xl font-bold text-[#F3F0EA] font-mono">
                     {isPrivacyMasked ? "••••" : `-$${animatedExpenses.toLocaleString("en-US")}.00`}
                   </div>
-                  <span className="text-[11px] text-slate-500">Across 14 categories</span>
+                  <span className="text-[11px] text-slate-400">Across 14 categories</span>
                 </div>
 
                 <div className="rounded-xl border border-[#223349] bg-[#0E1724]/80 p-4">
@@ -365,7 +369,7 @@ export function InteractivePreview() {
                   <div className="mt-2 text-2xl font-bold text-[#E09A7E] font-mono">
                     {isPrivacyMasked ? "••••" : `$${animatedDues.toLocaleString("en-US")}.00`}
                   </div>
-                  <span className="text-[11px] text-slate-500">3 bills pending this cycle</span>
+                  <span className="text-[11px] text-slate-400">3 bills pending this cycle</span>
                 </div>
               </div>
 
@@ -375,7 +379,7 @@ export function InteractivePreview() {
                 <div className="rounded-xl border border-[#223349] bg-[#0E1724]/70 p-5">
                   <div className="flex items-center justify-between mb-4">
                     <h3 className="text-sm font-bold text-[#F3F0EA]">Recent Transactions</h3>
-                    <span className="text-xs text-slate-500">Last 5 records</span>
+                    <span className="text-xs text-slate-400">Last 5 records</span>
                   </div>
                   <div className="space-y-3">
                     {[
@@ -386,7 +390,7 @@ export function InteractivePreview() {
                       <div key={idx} className="flex items-center justify-between py-2 border-b border-[#223349]/60 last:border-none">
                         <div>
                           <div className="text-xs font-medium text-slate-200">{tx.title}</div>
-                          <div className="text-[10px] text-slate-500">{tx.cat} • {tx.date}</div>
+                          <div className="text-[10px] text-slate-400">{tx.cat} • {tx.date}</div>
                         </div>
                         <div className={`text-xs font-bold ${tx.isIncome ? "text-[#6EE7B7]" : "text-slate-200"}`}>
                           {isPrivacyMasked ? "••••" : tx.amt}
@@ -421,7 +425,7 @@ export function InteractivePreview() {
                         <button
                           type="button"
                           onClick={() => toggleBillPayment(bill.id)}
-                          className={`rounded px-2.5 py-1 text-xs font-semibold transition-all ${
+                          className={`rounded px-2.5 py-1 text-xs font-semibold transition-transform active:scale-95 ${
                             paidBills[bill.id]
                               ? "bg-[#6EE7B7]/15 text-[#6EE7B7] border border-[#6EE7B7]/30"
                               : "bg-[#C8795A] text-[#0B131E] hover:bg-[#D88A6C]"
@@ -453,7 +457,7 @@ export function InteractivePreview() {
                 {[0, 1, 2, 3, 4, 5].map((idx) => (
                   <span
                     key={idx}
-                    className={`h-4 w-4 rounded-full transition-all ${
+                    className={`h-4 w-4 rounded-full transition-transform ${
                       idx < pinDigits.length
                         ? "bg-[#C8795A] shadow-md shadow-[#C8795A]/50 scale-110"
                         : "border-2 border-[#223349] bg-transparent"
@@ -468,7 +472,7 @@ export function InteractivePreview() {
                   <span>Vault Decrypted Successfully! Session active.</span>
                 </div>
               ) : (
-                <div className="text-[11px] text-slate-500 mb-6">
+                <div className="text-[11px] text-slate-400 mb-6">
                   Cooldown protection active • 0 failed attempts
                 </div>
               )}
@@ -485,7 +489,7 @@ export function InteractivePreview() {
                         if (pinDigits.length === 6) setPinUnlocked(true);
                       } else handleKeypadPress(key);
                     }}
-                    className={`h-12 rounded-xl text-sm font-semibold transition-all ${
+                    className={`h-12 rounded-xl text-sm font-semibold transition-transform active:scale-95 ${
                       key === "clear"
                         ? "bg-rose-500/10 text-rose-400 hover:bg-rose-500/20 border border-rose-500/20"
                         : key === "OK"
@@ -552,7 +556,7 @@ export function InteractivePreview() {
                           <button
                             type="button"
                             onClick={() => toggleBillPayment(row.id)}
-                            className={`rounded px-3 py-1 text-xs font-semibold transition-all ${
+                            className={`rounded px-3 py-1 text-xs font-semibold transition-transform active:scale-95 ${
                               paidBills[row.id]
                                 ? "bg-[#6EE7B7]/15 text-[#6EE7B7] border border-[#6EE7B7]/30"
                                 : "bg-[#C8795A] text-[#0B131E] hover:bg-[#D88A6C]"
@@ -646,12 +650,12 @@ export function InteractivePreview() {
                       <div className="flex items-end gap-1.5 w-full justify-center h-28">
                         <div
                           style={{ height: `${item.income}%` }}
-                          className="w-4 sm:w-6 rounded-t bg-[#6EE7B7] transition-all hover:bg-[#8DF0CA]"
+                          className="w-4 sm:w-6 rounded-t bg-[#6EE7B7] hover:bg-[#8DF0CA]"
                           title={`Income: ${item.income}%`}
                         />
                         <div
                           style={{ height: `${item.expense}%` }}
-                          className="w-4 sm:w-6 rounded-t bg-[#C8795A] transition-all hover:bg-[#D88A6C]"
+                          className="w-4 sm:w-6 rounded-t bg-[#C8795A] hover:bg-[#D88A6C]"
                           title={`Expenses: ${item.expense}%`}
                         />
                       </div>

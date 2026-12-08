@@ -47,7 +47,7 @@ export function ArchitecturePillars() {
         <div className="mt-14 grid grid-cols-1 border-y border-[#223349] md:grid-cols-3 md:divide-x md:divide-[#223349] divide-y md:divide-y-0">
           {/* FIG 0.1 */}
           <div className="group flex flex-col justify-between p-7 sm:p-9 transition-colors hover:bg-[#0E1724]/70">
-            <div className="text-[11px] font-mono tracking-widest text-slate-500 group-hover:text-[#E09A7E] transition-colors">
+            <div className="text-[11px] font-mono tracking-widest text-slate-400 group-hover:text-[#E09A7E] transition-colors">
               FIG 0.1
             </div>
 
@@ -126,7 +126,7 @@ export function ArchitecturePillars() {
 
           {/* FIG 0.2 */}
           <div className="group flex flex-col justify-between p-7 sm:p-9 transition-colors hover:bg-[#0E1724]/70">
-            <div className="text-[11px] font-mono tracking-widest text-slate-500 group-hover:text-[#E09A7E] transition-colors">
+            <div className="text-[11px] font-mono tracking-widest text-slate-400 group-hover:text-[#E09A7E] transition-colors">
               FIG 0.2
             </div>
 
@@ -218,7 +218,7 @@ export function ArchitecturePillars() {
 
           {/* FIG 0.3 */}
           <div className="group flex flex-col justify-between p-7 sm:p-9 transition-colors hover:bg-[#0E1724]/70">
-            <div className="text-[11px] font-mono tracking-widest text-slate-500 group-hover:text-[#E09A7E] transition-colors">
+            <div className="text-[11px] font-mono tracking-widest text-slate-400 group-hover:text-[#E09A7E] transition-colors">
               FIG 0.3
             </div>
 
