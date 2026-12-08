@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "100% offline desktop personal finance and smart bill manager with secure local encryption.",
     start_url: "/",
     display: "standalone",
-    background_color: "#090a0f",
-    theme_color: "#090a0f",
+    background_color: "#0B131E",
+    theme_color: "#0B131E",
     icons: [
       {
         src: "/favicon.ico",
