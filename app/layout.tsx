@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { faqs } from "@/components/faqData";
+import { MotionProvider } from "@/components/MotionProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -16,7 +17,7 @@ const geistMono = Geist_Mono({
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://acctx.vercel.app";
 
 export const viewport: Viewport = {
-  themeColor: "#090a0f",
+  themeColor: "#0B131E",
   width: "device-width",
   initialScale: 1,
 };
@@ -103,11 +104,11 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     name: "Acctx",
-    operatingSystem: "Windows 10, Windows 11 (64-bit)",
+    operatingSystem: "Windows 10, Windows 11 (64-bit), macOS 12+ (Apple Silicon & Intel), Linux (x86_64)",
     applicationCategory: "FinanceApplication",
     applicationSubCategory: "Personal Finance & Recurring Bill Tracker",
-    softwareVersion: "1.0.0",
-    fileSize: "102MB",
+    softwareVersion: "2.1.4",
+    fileSize: "139MB - 194MB",
     description:
       "Modern, 100% offline desktop personal finance & smart recurring bill manager with secure local encryption, Master PIN authentication, and zero cloud telemetry.",
     offers: {
@@ -116,7 +117,7 @@ export default function RootLayout({
       priceCurrency: "USD",
       availability: "https://schema.org/InStock",
     },
-    downloadUrl: "https://github.com/RishiBose961/Acctx-Web/releases/tag/Acctx_PRE",
+    downloadUrl: "https://github.com/RishiBose961/Acctx-Web/releases/tag/Acctx214",
     screenshot:
       "https://res.cloudinary.com/nb1pqpkh/image/upload/v1793035677/Acctx_26-10-2026_19_51_24.png",
     featureList: [
@@ -165,9 +166,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased dark`}
     >
-      <body className="min-h-full flex flex-col bg-[#090a0f] text-zinc-100 bg-mesh">
+      <body className="min-h-full flex flex-col bg-[#0B131E] text-[#F3F0EA] bg-mesh">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdSoftware) }}
@@ -180,7 +182,7 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdFaq) }}
         />
-        {children}
+        <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
   );

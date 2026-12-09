@@ -1,115 +1,175 @@
-const fs = require("fs");
-const path = require("path");
-const sharp = require("sharp");
+import path from "path";
+import { fileURLToPath } from "url";
+import sharp from "sharp";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 async function generateAssets() {
   const publicDir = path.join(__dirname, "..", "public");
+  const logoPath = path.join(publicDir, "White-Logo.png");
 
   const ogSvg = `
 <svg width="1200" height="630" viewBox="0 0 1200 630" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <!-- Background -->
-  <rect width="1200" height="630" fill="#090a0f"/>
-  
-  <!-- Subtle Grid Pattern -->
   <defs>
-    <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
-      <path d="M 60 0 L 0 0 0 60" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="1"/>
     </pattern>
-    <radialGradient id="emeraldGlow" cx="0.8" cy="0.2" r="0.6">
-      <stop offset="0%" stop-color="#10b981" stop-opacity="0.25"/>
-      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    <radialGradient id="copperGlow" cx="0.78" cy="0.35" r="0.55">
+      <stop offset="0%" stop-color="#C8795A" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#C8795A" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="cyanGlow" cx="0.1" cy="0.9" r="0.5">
-      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.18"/>
-      <stop offset="100%" stop-color="#06b6d4" stop-opacity="0"/>
+    <radialGradient id="mintGlow" cx="0.18" cy="0.85" r="0.5">
+      <stop offset="0%" stop-color="#6EE7B7" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#6EE7B7" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#34d399"/>
-      <stop offset="100%" stop-color="#059669"/>
+    <linearGradient id="headlineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D88A6C"/>
+      <stop offset="50%" stop-color="#C8795A"/>
+      <stop offset="100%" stop-color="#E5A98E"/>
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#162436"/>
+      <stop offset="100%" stop-color="#0E1724"/>
+    </linearGradient>
+    <linearGradient id="accentCardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1A2B40"/>
+      <stop offset="100%" stop-color="#121E2D"/>
     </linearGradient>
   </defs>
 
+  <!-- Base Background -->
+  <rect width="1200" height="630" fill="#0B131E"/>
   <rect width="1200" height="630" fill="url(#grid)"/>
-  <rect width="1200" height="630" fill="url(#emeraldGlow)"/>
-  <rect width="1200" height="630" fill="url(#cyanGlow)"/>
+  <rect width="1200" height="630" fill="url(#copperGlow)"/>
+  <rect width="1200" height="630" fill="url(#mintGlow)"/>
 
-  <!-- Border Frame -->
-  <rect x="30" y="30" width="1140" height="570" rx="24" fill="rgba(255,255,255,0.01)" stroke="rgba(255,255,255,0.08)" stroke-width="1.5"/>
+  <!-- Subtle Outer Frame -->
+  <rect x="24" y="24" width="1152" height="582" rx="28" fill="none" stroke="#223349" stroke-width="1.5"/>
 
-  <!-- Header Area -->
-  <g transform="translate(80, 80)">
-    <!-- Logo Icon Box -->
-    <rect width="52" height="52" rx="16" fill="url(#logoGrad)"/>
-    <!-- Inner Shield Motif -->
-    <path d="M26 14L37 19V29C37 36 26 41 26 41C26 41 15 36 15 29V19L26 14Z" fill="#090a0f" stroke="#10b981" stroke-width="2" stroke-linejoin="round"/>
-    
-    <!-- Title Text -->
-    <text x="70" y="37" fill="#ffffff" font-family="sans-serif" font-size="34" font-weight="800" letter-spacing="-0.5">Acctx</text>
-    
-    <!-- Version Pill -->
-    <rect x="175" y="14" width="170" height="28" rx="14" fill="rgba(16,185,129,0.12)" stroke="rgba(16,185,129,0.3)" stroke-width="1"/>
-    <circle cx="192" cy="28" r="4" fill="#10b981"/>
-    <text x="204" y="33" fill="#10b981" font-family="sans-serif" font-size="12" font-weight="700" letter-spacing="0.5">DESKTOP VAULT v1.0</text>
-    
-    <!-- Right Pill -->
-    <rect x="790" y="12" width="220" height="32" rx="10" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
-    <text x="810" y="33" fill="#a1a1aa" font-family="sans-serif" font-size="13" font-weight="600">100% Offline &amp; Air-Gapped</text>
+  <!-- LEFT COLUMN: Brand, Headline, Value Prop, Trust Pills -->
+  <g transform="translate(72, 74)">
+    <!-- Brand Text (Logo composited at x=72, y=74, size=48x48) -->
+    <text x="64" y="34" fill="#F3F0EA" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="30" font-weight="800" letter-spacing="-0.5">Acctx</text>
+
+    <!-- Version & Offline Pill -->
+    <rect x="166" y="8" width="198" height="30" rx="15" fill="rgba(200,121,90,0.14)" stroke="rgba(200,121,90,0.4)" stroke-width="1"/>
+    <circle cx="184" cy="23" r="4" fill="#C8795A"/>
+    <text x="197" y="28" fill="#E09A7E" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700" letter-spacing="0.4">v2.1.4 • 100% OFFLINE</text>
   </g>
 
-  <!-- Headline -->
-  <g transform="translate(80, 210)">
-    <text fill="#ffffff" font-family="sans-serif" font-size="48" font-weight="800" letter-spacing="-1">
-      <tspan x="0" dy="0">Private, Offline-First Personal Finance</tspan>
-      <tspan x="0" dy="62" fill="#34d399">&amp; Smart Bill Management</tspan>
+  <!-- Main Headline -->
+  <g transform="translate(72, 198)">
+    <text fill="#F3F0EA" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="54" font-weight="800" letter-spacing="-1.5">
+      <tspan x="0" dy="0">Your money.</tspan>
+      <tspan x="0" dy="66" fill="url(#headlineGrad)">Nobody else&apos;s business.</tspan>
     </text>
-    
+
     <!-- Subtitle -->
-    <text x="0" y="160" fill="#a1a1aa" font-family="sans-serif" font-size="20" font-weight="400">
-      <tspan x="0" dy="0">Secure local offline encryption. Master 6-digit PIN lockout.</tspan>
-      <tspan x="0" dy="32">Zero cloud tracking. Complete data sovereignty for Windows, macOS, and Linux.</tspan>
+    <text x="0" y="122" fill="#94A3B8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="21" font-weight="400">
+      <tspan x="0" dy="0">Private, offline-first personal finance &amp; bill manager.</tspan>
+      <tspan x="0" dy="31">Encrypted locally on your drive with zero cloud tracking.</tspan>
     </text>
   </g>
 
-  <!-- Feature Tags Row -->
-  <g transform="translate(80, 490)">
-    <!-- Tag 1 -->
-    <rect x="0" y="0" width="180" height="44" rx="10" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
-    <text x="20" y="27" fill="#e4e4e7" font-family="sans-serif" font-size="14" font-weight="600">✓ Encrypted Vault</text>
-    
-    <!-- Tag 2 -->
-    <rect x="200" y="0" width="210" height="44" rx="10" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
-    <text x="220" y="27" fill="#e4e4e7" font-family="sans-serif" font-size="14" font-weight="600">✓ Master PIN Lockout</text>
-    
-    <!-- Tag 3 -->
-    <rect x="430" y="0" width="210" height="44" rx="10" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
-    <text x="450" y="27" fill="#e4e4e7" font-family="sans-serif" font-size="14" font-weight="600">✓ Smart Bill Cycles</text>
+  <!-- Feature Pills -->
+  <g transform="translate(72, 415)">
+    <rect x="0" y="0" width="182" height="40" rx="12" fill="#121E2D" stroke="#223349" stroke-width="1.2"/>
+    <text x="18" y="25" fill="#6EE7B7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="700">✓</text>
+    <text x="36" y="25" fill="#F3F0EA" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="600">Encrypted Vault</text>
 
-    <!-- Tag 4 -->
-    <rect x="660" y="0" width="180" height="44" rx="10" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
-    <text x="680" y="27" fill="#e4e4e7" font-family="sans-serif" font-size="14" font-weight="600">✓ Zero Cloud Sync</text>
+    <rect x="196" y="0" width="214" height="40" rx="12" fill="#121E2D" stroke="#223349" stroke-width="1.2"/>
+    <text x="214" y="25" fill="#6EE7B7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="700">✓</text>
+    <text x="232" y="25" fill="#F3F0EA" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="600">In-Memory PDF Import</text>
 
-    <!-- Platforms -->
-    <text x="1000" y="28" text-anchor="end" fill="#71717a" font-family="sans-serif" font-size="15" font-weight="700">Windows • macOS • Linux</text>
+    <rect x="424" y="0" width="146" height="40" rx="12" fill="#121E2D" stroke="#223349" stroke-width="1.2"/>
+    <text x="442" y="25" fill="#6EE7B7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="700">✓</text>
+    <text x="460" y="25" fill="#F3F0EA" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="600">Multi-Bank</text>
+  </g>
+
+  <!-- Bottom CTA / Platform Line -->
+  <g transform="translate(72, 515)">
+    <rect x="0" y="0" width="186" height="42" rx="12" fill="#C8795A"/>
+    <text x="93" y="26" text-anchor="middle" fill="#0B131E" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="800">Free &amp; Open Source</text>
+
+    <text x="208" y="26" fill="#94A3B8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="15" font-weight="600">Windows • macOS • Linux • Android</text>
+  </g>
+
+  <!-- RIGHT COLUMN: App UI Preview Card -->
+  <g transform="translate(728, 76)">
+    <!-- Card Shadow / Outer Container -->
+    <rect x="0" y="0" width="400" height="478" rx="26" fill="url(#cardGrad)" stroke="#2A3E59" stroke-width="1.5"/>
+
+    <!-- Window Titlebar -->
+    <circle cx="28" cy="28" r="5" fill="#EF4444" fill-opacity="0.85"/>
+    <circle cx="46" cy="28" r="5" fill="#F59E0B" fill-opacity="0.85"/>
+    <circle cx="64" cy="28" r="5" fill="#6EE7B7" fill-opacity="0.85"/>
+    <text x="84" y="32" fill="#94A3B8" font-family="monospace" font-size="12" font-weight="600">Acctx Vault</text>
+
+    <!-- Local Badge -->
+    <rect x="308" y="16" width="68" height="24" rx="8" fill="rgba(110,231,183,0.14)" stroke="rgba(110,231,183,0.35)" stroke-width="1"/>
+    <text x="342" y="32" text-anchor="middle" fill="#6EE7B7" font-family="monospace" font-size="11" font-weight="700">OFFLINE</text>
+
+    <line x1="22" y1="52" x2="378" y2="52" stroke="#223349" stroke-width="1"/>
+
+    <!-- Net Cash Flow Card -->
+    <rect x="22" y="70" width="356" height="196" rx="18" fill="url(#accentCardGrad)" stroke="rgba(200,121,90,0.4)" stroke-width="1.2"/>
+    <text x="42" y="100" fill="#94A3B8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600">Net Cash Flow</text>
+    <text x="358" y="100" text-anchor="end" fill="#6EE7B7" font-family="monospace" font-size="13" font-weight="700">+54.2%</text>
+    <text x="42" y="146" fill="#F3F0EA" font-family="monospace" font-size="38" font-weight="800">$3,360.00</text>
+
+    <!-- Cash Flow Bars -->
+    <rect x="42"  y="196" width="44" height="50" rx="5" fill="#6EE7B7" fill-opacity="0.78"/>
+    <rect x="96"  y="210" width="44" height="36" rx="5" fill="#C8795A" fill-opacity="0.82"/>
+    <rect x="150" y="180" width="44" height="66" rx="5" fill="#6EE7B7" fill-opacity="0.88"/>
+    <rect x="204" y="216" width="44" height="30" rx="5" fill="#C8795A" fill-opacity="0.82"/>
+    <rect x="258" y="168" width="44" height="78" rx="5" fill="#6EE7B7"/>
+    <rect x="312" y="204" width="44" height="42" rx="5" fill="#C8795A"/>
+
+    <!-- Row 1: PDF Extractor -->
+    <rect x="22" y="284" width="356" height="58" rx="14" fill="#0B131E" stroke="#223349" stroke-width="1"/>
+    <text x="40" y="309" fill="#F3F0EA" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="700">PDF Statement Extractor</text>
+    <text x="40" y="328" fill="#94A3B8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11">Balance Variance: 0.00</text>
+    <text x="360" y="317" text-anchor="end" fill="#6EE7B7" font-family="monospace" font-size="13" font-weight="700">3/3 Checks</text>
+
+    <!-- Row 2: Recurring Bill -->
+    <rect x="22" y="354" width="356" height="58" rx="14" fill="#0B131E" stroke="#223349" stroke-width="1"/>
+    <text x="40" y="379" fill="#F3F0EA" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="700">Smart Recurring Bills</text>
+    <text x="40" y="398" fill="#E09A7E" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11">Auto-Cycle • Native Alerts</text>
+    <text x="360" y="387" text-anchor="end" fill="#F3F0EA" font-family="monospace" font-size="13" font-weight="700">Active</text>
+
+    <!-- Bottom Vault Lock Pill -->
+    <rect x="22" y="426" width="356" height="32" rx="10" fill="rgba(200,121,90,0.14)" stroke="rgba(200,121,90,0.35)" stroke-width="1"/>
+    <text x="200" y="447" text-anchor="middle" fill="#E09A7E" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="700">Master 6-Digit PIN • Zero Telemetry</text>
   </g>
 </svg>
 `;
 
+  const resizedLogo = await sharp(logoPath)
+    .resize(48, 48, { fit: "cover" })
+    .png()
+    .toBuffer();
+
   await sharp(Buffer.from(ogSvg))
+    .composite([{ input: resizedLogo, top: 74, left: 72 }])
     .png({ quality: 95 })
     .toFile(path.join(publicDir, "og-image.png"));
   console.log("Created public/og-image.png (1200x630)");
 
-  const iconSvg = `
+  const iconBgSvg = `
 <svg width="180" height="180" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect width="180" height="180" rx="40" fill="#090a0f"/>
-  <rect x="2" y="2" width="176" height="176" rx="38" stroke="rgba(16,185,129,0.3)" stroke-width="4"/>
-  <path d="M90 35L135 55V95C135 125 90 148 90 148C90 148 45 125 45 95V55L90 35Z" fill="#10b981" stroke="#34d399" stroke-width="4" stroke-linejoin="round"/>
-  <circle cx="90" cy="85" r="14" fill="#090a0f"/>
-  <rect x="85" y="85" width="10" height="22" rx="4" fill="#090a0f"/>
+  <rect width="180" height="180" rx="40" fill="#0B131E"/>
+  <rect x="3" y="3" width="174" height="174" rx="37" stroke="rgba(200,121,90,0.45)" stroke-width="4"/>
 </svg>
 `;
 
-  await sharp(Buffer.from(iconSvg))
+  const iconLogo = await sharp(logoPath)
+    .resize(132, 132, { fit: "contain" })
+    .png()
+    .toBuffer();
+
+  await sharp(Buffer.from(iconBgSvg))
+    .composite([{ input: iconLogo, top: 24, left: 24 }])
     .png()
     .toFile(path.join(publicDir, "apple-touch-icon.png"));
   console.log("Created public/apple-touch-icon.png (180x180)");
