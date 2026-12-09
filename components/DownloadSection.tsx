@@ -1,12 +1,8 @@
 import {
-  AppleIcon,
-  CheckCircle2Icon,
-  DownloadIcon,
-  GithubIcon,
-  LinuxIcon,
-  LockIcon,
-  ShieldIcon,
-  WindowsIcon,
+    AppleIcon,
+    DownloadIcon,
+    LinuxIcon,
+    WindowsIcon
 } from "./icons";
 
 const platforms = [
