@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { type CSSProperties, useEffect, useRef, useState } from "react";
 import {
   AppleIcon,
   CheckIcon,
@@ -9,7 +9,6 @@ import {
   LinuxIcon,
   LockIcon,
   ShieldIcon,
-  SmartphoneIcon,
   SparklesIcon,
   WifiOffIcon,
   WindowsIcon,
@@ -29,7 +28,18 @@ interface HeroProps {
   downloads?: number;
 }
 
-const PHONE_TOTP_CODES = ["482 917", "914 205", "376 841"];
+// Deterministic particle layout so SSR and client hydration always match cleanly
+const HERO_SNOW_FLAKES = Array.from({ length: 34 }, (_, i) => {
+  const n = i + 1;
+  return {
+    x: `${((n * 37) % 94) + 3}%`,
+    s: `${(2.5 + ((n * 7) % 6) * 0.45).toFixed(2)}px`,
+    o: (0.26 + ((n * 11) % 7) * 0.06).toFixed(2),
+    d: `${12 + ((n * 5) % 9)}s`,
+    w: `-${((n * 3.7) % 18).toFixed(1)}s`,
+    sway: `${(i % 2 === 0 ? 1 : -1) * (8 + ((n * 3) % 10))}px`,
+  };
+});
 
 export function Hero({ downloads = 20 }: HeroProps) {
   const [platform, setPlatform] = useState<PlatformInfo>({
@@ -46,14 +56,8 @@ export function Hero({ downloads = 20 }: HeroProps) {
 
   // Spendee-inspired smooth two-stage scroll state (IntersectionObserver sentinel = zero forced reflow)
   const heroRef = useRef<HTMLElement>(null);
-  const stageSentinelRef = useRef<HTMLDivElement>(null);
   const dropdownContainerRef = useRef<HTMLDivElement>(null);
-  const [scrollStage, setScrollStage] = useState<0 | 1>(0);
   const [isHeroVisible, setIsHeroVisible] = useState(true);
-
-  // Live animated smartphone timer & recovery code cycling
-  const [phoneTick, setPhoneTick] = useState(22);
-  const [phoneCodeIdx, setPhoneCodeIdx] = useState(0);
 
   const selectOS = (os: "windows" | "mac" | "linux") => {
     if (os === "windows") {
@@ -126,25 +130,6 @@ export function Hero({ downloads = 20 }: HeroProps) {
   }, [dropdownOpen]);
 
   useEffect(() => {
-    const sentinel = stageSentinelRef.current;
-    if (!sentinel || typeof IntersectionObserver === "undefined") return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setScrollStage(0);
-        } else if (entry.boundingClientRect.bottom <= 0) {
-          setScrollStage(1);
-        }
-      },
-      { threshold: 0 }
-    );
-
-    observer.observe(sentinel);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
     const el = heroRef.current;
     if (!el || typeof IntersectionObserver === "undefined") return;
     const observer = new IntersectionObserver(
@@ -157,118 +142,73 @@ export function Hero({ downloads = 20 }: HeroProps) {
     return () => observer.disconnect();
   }, []);
 
-  useEffect(() => {
-    if (scrollStage !== 1 || !isHeroVisible) return;
-    const timer = setInterval(() => {
-      setPhoneTick((prev) => {
-        if (prev <= 1) {
-          setPhoneCodeIdx((c) => (c + 1) % PHONE_TOTP_CODES.length);
-          return 30;
-        }
-        return prev - 1;
-      });
-    }, 1000);
-    return () => clearInterval(timer);
-  }, [scrollStage, isHeroVisible]);
-
   return (
     <section
       ref={heroRef}
-      className="relative overflow-x-clip pt-6 pb-16 sm:pt-10 lg:pt-0 lg:pb-0 lg:min-h-[145vh]"
+      className="relative isolate overflow-x-clip pt-8 pb-16 sm:pt-12 sm:pb-20 lg:py-20"
     >
-      {/* Zero-reflow scroll stage threshold sentinel */}
+      {/* Static Radial Glow (Zero Blur Filter Pass on Scroll) */}
+      <div className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center overflow-hidden">
+        <div
+          className="h-full w-full max-w-[820px]"
+          style={{
+            background:
+              "radial-gradient(ellipse 65% 50% at 50% 42%, rgba(200, 121, 90, 0.16), transparent 72%)",
+          }}
+        />
+      </div>
+
+      {/* Subtle Hero-Scoped Falling Snow (pure CSS GPU transform, pauses when scrolled past) */}
       <div
-        ref={stageSentinelRef}
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-0 right-0 h-[140px] lg:h-[20vh]"
-      />
-      {/* Sticky Viewport Container clearing floating Navbar (top-20 = 80px) */}
-      <div className="lg:sticky lg:top-20 lg:min-h-[calc(100vh-5rem)] flex items-center py-6 lg:py-10">
-        {/* Static Radial Alpha Cross-Fade Glows (Zero Blur Filter Pass on Scroll) */}
-        <div className="pointer-events-none absolute inset-0 -z-10 flex items-center justify-center overflow-hidden">
-          <div
-            className="h-[620px] w-[780px] transition-opacity duration-700 ease-out"
-            style={{
-              background:
-                "radial-gradient(ellipse 55% 50% at 50% 50%, rgba(200, 121, 90, 0.16), transparent 72%)",
-              opacity: scrollStage === 0 ? 1 : 0.2,
-            }}
-          />
-          <div
-            className="absolute right-[8%] top-[12%] h-[540px] w-[660px] transition-opacity duration-700 ease-out"
-            style={{
-              background:
-                "radial-gradient(ellipse 55% 50% at 50% 50%, rgba(110, 231, 183, 0.14), transparent 72%)",
-              opacity: scrollStage === 1 ? 1 : 0,
-            }}
-          />
-        </div>
+        className={`hero-snow z-0 ${isHeroVisible ? "" : "hero-snow-paused"}`}
+      >
+        {HERO_SNOW_FLAKES.map((flake, idx) => (
+          <span
+            key={idx}
+            className="hero-snow-flake"
+            style={
+              {
+                "--x": flake.x,
+                "--s": flake.s,
+                "--o": flake.o,
+                "--d": flake.d,
+                "--w": flake.w,
+                "--sway": flake.sway,
+              } as CSSProperties
+            }
+          >
+            <span className="hero-snow-dot" />
+          </span>
+        ))}
+      </div>
 
-        <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-            {/* LEFT COLUMN: Morphing Headline + Fixed Action CTAs */}
-            <div className="lg:col-span-6 text-center lg:text-left relative z-20">
-              {/* Two-Stage Cross-Fading Headline Slot (GPU transform-only) */}
-              <div className="relative min-h-[265px] sm:min-h-[280px] flex flex-col justify-center">
-                {/* STAGE 0 COPY */}
-                <div
-                  className={`relative transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                    scrollStage === 0
-                      ? "opacity-100 translate-y-0"
-                      : "opacity-0 -translate-y-4 pointer-events-none"
-                  }`}
-                >
-                  <div className="inline-flex items-center gap-2 rounded-full border border-[#C8795A]/30 bg-[#C8795A]/12 px-4 py-1.5 text-xs font-medium text-[#E09A7E] mb-6">
-                    <span className="flex h-2 w-2 rounded-full bg-[#C8795A] shadow-[0_0_8px_rgba(200,121,90,0.75)]" />
-                    <SparklesIcon size={14} />
-                    <span>Acctx v2.1.4 — A quiet home for your finances</span>
-                  </div>
-
-                  <h1 className="text-4xl font-extrabold tracking-tight text-[#F3F0EA] sm:text-5xl xl:text-6xl leading-[1.08]">
-                    Your money.{" "}
-                    <span className="bg-linear-to-r from-[#D88A6C] via-[#C8795A] to-[#E5A98E] bg-clip-text text-transparent">
-                      Nobody else&apos;s business.
-                    </span>
-                  </h1>
-
-                  <p className="mt-5 max-w-xl mx-auto lg:mx-0 text-base text-slate-400 sm:text-lg leading-relaxed">
-                    Multi-bank accounting, recurring bill cycles, and in-memory PDF statement extraction—{" "}
-                    <strong className="font-semibold text-[#F3F0EA]">
-                      encrypted locally on your computer
-                    </strong>
-                    , with zero telemetry.
-                  </p>
-                </div>
-
-                {/* STAGE 1 COPY (Replaces Stage 0 smoothly on scroll) */}
-                <div
-                  className={`absolute inset-0 flex flex-col justify-center transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                    scrollStage === 1
-                      ? "opacity-100 translate-y-0"
-                      : "opacity-0 translate-y-4 pointer-events-none"
-                  }`}
-                >
-                  <div className="inline-flex items-center gap-2 rounded-full border border-[#6EE7B7]/30 bg-[#6EE7B7]/12 px-4 py-1.5 text-xs font-medium text-[#6EE7B7] mb-6">
-                    <SmartphoneIcon size={14} />
-                    <span>Desktop Vault + AcctxM Recovery</span>
-                    <span className="text-[#6EE7B7]/50">•</span>
-                    <span>100% Offline</span>
-                  </div>
-
-                  <div className="text-4xl font-extrabold tracking-tight text-[#F3F0EA] sm:text-5xl xl:text-6xl leading-[1.08]">
-                    One local vault.{" "}
-                    <span className="bg-linear-to-r from-[#6EE7B7] via-[#9EEFD0] to-[#C8795A] bg-clip-text text-transparent">
-                      Always in your hands.
-                    </span>
-                  </div>
-
-                  <p className="mt-5 max-w-xl mx-auto lg:mx-0 text-base text-slate-400 sm:text-lg leading-relaxed">
-                    Run your full multi-bank workspace on{" "}
-                    <strong className="font-semibold text-[#F3F0EA]">Windows, macOS, or Linux</strong>
-                    , and keep <strong className="font-semibold text-[#F3F0EA]">AcctxM</strong> paired on Android so offline PIN recovery never needs a server.
-                  </p>
-                </div>
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+          {/* LEFT COLUMN: Headline + Action CTAs */}
+          <div className="lg:col-span-6 text-center lg:text-left relative z-20">
+            <div>
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#C8795A]/30 bg-[#C8795A]/12 px-4 py-1.5 text-xs font-medium text-[#E09A7E] mb-6">
+                <span className="flex h-2 w-2 rounded-full bg-[#C8795A] shadow-[0_0_8px_rgba(200,121,90,0.75)]" />
+                <SparklesIcon size={14} />
+                <span>Acctx v2.1.4 — A quiet home for your finances</span>
               </div>
+
+              <h1 className="text-4xl font-extrabold tracking-tight text-[#F3F0EA] sm:text-5xl xl:text-6xl leading-[1.08]">
+                Your money.{" "}
+                <span className="bg-linear-to-r from-[#D88A6C] via-[#C8795A] to-[#E5A98E] bg-clip-text text-transparent">
+                  Nobody else&apos;s business.
+                </span>
+              </h1>
+
+              <p className="mt-5 max-w-xl mx-auto lg:mx-0 text-base text-slate-400 sm:text-lg leading-relaxed">
+                Multi-bank accounting, recurring bill cycles, and in-memory PDF statement extraction—{" "}
+                <strong className="font-semibold text-[#F3F0EA]">
+                  encrypted locally on your computer
+                </strong>
+                , with zero telemetry.
+              </p>
+            </div>
 
               {/* Main Download CTA Hub + Smooth Push-Down OS Drawer */}
               <div ref={dropdownContainerRef} className="relative z-30 mt-8">
@@ -280,7 +220,7 @@ export function Hero({ downloads = 20 }: HeroProps) {
                       href={platform.downloadUrl}
                       target={platform.available ? "_blank" : undefined}
                       rel={platform.available ? "noopener noreferrer" : undefined}
-                      className={`group relative flex items-center justify-center gap-3.5 rounded-xl px-6 py-3.5 text-sm sm:text-base font-bold shadow-xl transition-transform active:scale-95 ${
+                      className={`group relative flex max-w-full items-center justify-center gap-3 sm:gap-3.5 rounded-xl px-5 sm:px-6 py-3.5 text-sm sm:text-base font-bold shadow-xl transition-transform active:scale-95 ${
                         platform.available
                           ? "bg-linear-to-r from-[#C8795A] to-[#D88A6C] text-[#0B131E] shadow-[#C8795A]/25 hover:from-[#D88A6C] hover:to-[#E09A7E] hover:shadow-2xl hover:shadow-[#C8795A]/35"
                           : "bg-[#121E2D] text-[#F3F0EA] border border-[#223349] hover:bg-[#162436]"
@@ -425,7 +365,7 @@ export function Hero({ downloads = 20 }: HeroProps) {
 
               {/* Social Proof & Trust Row (Lower z-index than CTA dropdown) */}
               <div className="relative z-10 mt-6 space-y-4">
-                <div className="flex items-center justify-center lg:justify-start gap-2 text-xs font-medium text-slate-400">
+                <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-2 gap-y-1 text-xs font-medium text-slate-400">
                   <span className="flex h-2 w-2 rounded-full bg-[#6EE7B7]" />
                   <span>
                     <strong className="text-[#F3F0EA] font-semibold">{downloads}+</strong> downloads on GitHub
@@ -451,17 +391,11 @@ export function Hero({ downloads = 20 }: HeroProps) {
               </div>
             </div>
 
-            {/* RIGHT COLUMN: Spendee-Style Animated Smartphone + Rising Desktop Vault Card */}
+            {/* RIGHT COLUMN: Smartphone & Desktop Vault Card */}
             <div className="lg:col-span-6 relative z-10 flex flex-col items-center justify-center">
               <div className="relative w-full max-w-[490px] flex items-center justify-center lg:justify-end py-4">
-                {/* Sliding Desktop Window Card (Rises smoothly via GPU transform/opacity) */}
-                <div
-                  className={`hidden sm:block absolute left-0 top-10 w-[290px] rounded-2xl border border-[#223349] bg-[#121E2D] p-4 shadow-2xl transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                    scrollStage === 1
-                      ? "translate-y-0 scale-100"
-                      : "translate-y-8 scale-95"
-                  }`}
-                >
+                {/* Desktop Window Card */}
+                <div className="hidden sm:block absolute left-0 top-10 w-[290px] rounded-2xl border border-[#223349] bg-[#121E2D] p-4 shadow-2xl translate-y-6 scale-95">
                   <div className="flex items-center justify-between border-b border-[#223349] pb-2.5">
                     <div className="flex items-center gap-1.5">
                       <span className="h-2.5 w-2.5 rounded-full bg-rose-500/80" />
@@ -496,12 +430,8 @@ export function Hero({ downloads = 20 }: HeroProps) {
                   </div>
                 </div>
 
-                {/* Sticky Animated Smartphone Mockup (Always Upright - Zero Tilt) */}
-                <div
-                  className={`relative z-10 w-[268px] sm:w-[280px] rounded-[2.6rem] border-[6px] border-[#223349] bg-[#091019] p-3.5 shadow-2xl shadow-black/80 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                    scrollStage === 1 ? "lg:translate-x-2" : "lg:-translate-x-8"
-                  }`}
-                >
+                {/* Upright Smartphone Mockup */}
+                <div className="relative z-10 w-[268px] sm:w-[280px] rounded-[2.6rem] border-[6px] border-[#223349] bg-[#091019] p-3.5 shadow-2xl shadow-black/80 lg:-translate-x-8">
                   <div
                     className="animate-float-slow"
                     style={{ animationPlayState: isHeroVisible ? "running" : "paused" }}
@@ -509,16 +439,9 @@ export function Hero({ downloads = 20 }: HeroProps) {
                     {/* Phone Notch */}
                     <div className="mx-auto mb-3 h-1.5 w-16 rounded-full bg-[#223349]" />
 
-                    {/* Dynamic Phone Screen Viewport */}
-                    <div className="relative min-h-[348px] overflow-hidden rounded-2xl border border-[#223349]/80 bg-[#0E1724] p-3.5">
-                      {/* SCREEN STAGE 0: Live Cash Flow & Recurring Dues */}
-                      <div
-                        className={`transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                          scrollStage === 0
-                            ? "opacity-100 translate-y-0 relative"
-                            : "opacity-0 -translate-y-4 pointer-events-none absolute inset-3.5"
-                        }`}
-                      >
+                    {/* Phone Screen Viewport */}
+                    <div className="relative overflow-hidden rounded-2xl border border-[#223349]/80 bg-[#0E1724] p-3.5">
+                      <div>
                         <div className="flex items-center justify-between pb-2.5 border-b border-[#223349]">
                           <div>
                             <div className="text-xs font-bold text-[#F3F0EA]">Acctx Vault</div>
@@ -576,69 +499,6 @@ export function Hero({ downloads = 20 }: HeroProps) {
                           </div>
                         </div>
                       </div>
-
-                      {/* SCREEN STAGE 1: AcctxM Live Offline PIN Recovery */}
-                      <div
-                        className={`transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                          scrollStage === 1
-                            ? "opacity-100 translate-y-0 relative"
-                            : "opacity-0 translate-y-4 pointer-events-none absolute inset-3.5"
-                        }`}
-                      >
-                        <div className="flex items-center justify-between pb-2.5 border-b border-[#223349]">
-                          <div className="flex items-center gap-2">
-                            <div className="flex h-6 w-6 items-center justify-center rounded-md bg-[#C8795A]/15 text-[#E09A7E]">
-                              <ShieldIcon size={13} />
-                            </div>
-                            <div>
-                              <div className="text-xs font-bold text-[#F3F0EA] leading-none">
-                                AcctxM
-                              </div>
-                              <div className="text-[9px] text-slate-400 mt-0.5">
-                                Offline Recovery
-                              </div>
-                            </div>
-                          </div>
-                          <span className="rounded-full bg-[#6EE7B7]/12 border border-[#6EE7B7]/30 px-2 py-0.5 text-[9px] font-semibold text-[#6EE7B7]">
-                            QR Paired
-                          </span>
-                        </div>
-
-                        <div className="mt-3 rounded-xl border border-[#C8795A]/35 bg-gradient-to-b from-[#162436] to-[#121E2D] p-3">
-                          <div className="flex items-center justify-between text-[10px]">
-                            <span className="font-semibold text-slate-200">Desktop Vault #1</span>
-                            <span className="font-mono text-[#6EE7B7]">{phoneTick}s</span>
-                          </div>
-                          <div className="mt-2.5 text-center font-mono text-2xl font-extrabold tracking-[0.2em] text-[#F3F0EA]">
-                            {PHONE_TOTP_CODES[phoneCodeIdx]}
-                          </div>
-                          <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-[#091019]">
-                            <div
-                              className="h-full w-full origin-left rounded-full bg-[#C8795A] transition-transform duration-700"
-                              style={{ transform: `scaleX(${phoneTick / 30})` }}
-                            />
-                          </div>
-                          <div className="mt-2 flex items-center justify-between text-[9px] text-slate-400">
-                            <span>Offline code ready</span>
-                            <span className="text-[#6EE7B7]">Active</span>
-                          </div>
-                        </div>
-
-                        <div className="mt-2.5 rounded-xl border border-[#223349] bg-[#0B131E]/80 px-3 py-2 flex items-center justify-between">
-                          <div>
-                            <div className="text-[10px] font-medium text-slate-300">
-                              Work Laptop Vault
-                            </div>
-                            <div className="text-[9px] text-slate-400">Multi-vault local pair</div>
-                          </div>
-                          <LockIcon size={12} className="text-[#6EE7B7]" />
-                        </div>
-
-                        <div className="mt-3 flex items-center justify-center gap-1.5 rounded-xl bg-[#C8795A]/15 border border-[#C8795A]/30 py-2 text-[10px] font-bold text-[#E09A7E]">
-                          <SmartphoneIcon size={12} />
-                          <span>No Internet Reset Needed</span>
-                        </div>
-                      </div>
                     </div>
                   </div>
                 </div>
@@ -646,7 +506,6 @@ export function Hero({ downloads = 20 }: HeroProps) {
             </div>
           </div>
         </div>
-      </div>
     </section>
   );
 }
