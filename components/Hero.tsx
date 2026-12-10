@@ -188,11 +188,7 @@ export function Hero({ downloads = 20 }: HeroProps) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
           {/* LEFT COLUMN: Headline + Action CTAs */}
           <div className="lg:col-span-6 text-center lg:text-left relative z-20">
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            >
+            <div className="animate-lp-rise">
               <div className="inline-flex items-center gap-2 rounded-full border border-[#C8795A]/30 bg-[#C8795A]/12 px-4 py-1.5 text-xs font-medium text-[#E09A7E] mb-6">
                 <span className="flex h-2 w-2 rounded-full bg-[#C8795A]" />
                 <SparklesIcon size={14} />
@@ -214,67 +210,60 @@ export function Hero({ downloads = 20 }: HeroProps) {
                 </strong>
                 , with zero telemetry.
               </p>
-            </motion.div>
+            </div>
 
             {/* Main Download CTA Hub + Smooth Push-Down OS Drawer */}
-            <motion.div
+            <div
               ref={dropdownContainerRef}
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.5,
-                delay: 0.12,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className="relative z-30 mt-8"
+              className="relative z-30 mt-8 animate-lp-rise rise-delay-1"
             >
-              <div className="flex items-center lg:items-start justify-center gap-3 sm:flex-row lg:justify-start">
-                <div className="flex sm:flex-row items-center gap-2">
-                  {/* Primary Download Button */}
-                  <a
-                    id="hero-download-btn"
-                    href={platform.downloadUrl}
-                    target={platform.available ? "_blank" : undefined}
-                    rel={platform.available ? "noopener noreferrer" : undefined}
-                    className={`group relative flex rounded-full max-w-full items-center justify-center gap-3 sm:gap-3.5 px-5 sm:px-6 py-3.5 text-sm sm:text-base font-bold shadow-xl transition-transform active:scale-95 ${
+              <div className="flex flex-col sm:flex-row sm:flex-wrap items-center justify-center lg:justify-start gap-3">
+                {/* Primary Download Button */}
+                <a
+                  id="hero-download-btn"
+                  href={platform.downloadUrl}
+                  target={platform.available ? "_blank" : undefined}
+                  rel={platform.available ? "noopener noreferrer" : undefined}
+                  className={`group relative flex rounded-xl max-w-full items-center justify-center gap-3 sm:gap-3.5 px-5 sm:px-6 py-3.5 text-sm sm:text-base font-bold shadow-xl transition-transform active:scale-95 ${
+                    platform.available
+                      ? "bg-linear-to-r from-[#C8795A] to-[#D88A6C] text-[#0B131E] shadow-[#C8795A]/25 hover:from-[#D88A6C] hover:to-[#E09A7E] hover:shadow-2xl hover:shadow-[#C8795A]/35"
+                      : "bg-[#121E2D] text-[#F3F0EA] border border-[#223349] hover:bg-[#162436]"
+                  }`}
+                >
+                  <div
+                    className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${
                       platform.available
-                        ? "bg-linear-to-r from-[#C8795A] to-[#D88A6C] text-[#0B131E] shadow-[#C8795A]/25 hover:from-[#D88A6C] hover:to-[#E09A7E] hover:shadow-2xl hover:shadow-[#C8795A]/35"
-                        : "bg-[#121E2D] text-[#F3F0EA] border border-[#223349] hover:bg-[#162436]"
+                        ? "bg-[#0B131E]/15 text-[#0B131E]"
+                        : "bg-white/10 text-[#F3F0EA]"
                     }`}
                   >
-                    <div
-                      className={`flex h-7 w-7 items-center justify-center rounded-lg ${
+                    {platform.os === "windows" && <WindowsIcon size={18} />}
+                    {platform.os === "mac" && <AppleIcon size={18} />}
+                    {platform.os === "linux" && <LinuxIcon size={18} />}
+                  </div>
+                  <div className="text-left min-w-0">
+                    <div className="flex items-center gap-1.5 leading-none">
+                      <span>{platform.label}</span>
+                      <DownloadIcon
+                        size={16}
+                        className="shrink-0 transition-transform group-hover:translate-y-0.5"
+                      />
+                    </div>
+                    <span
+                      className={`mt-1 block text-[11px] font-medium leading-tight ${
                         platform.available
-                          ? "bg-[#0B131E]/15 text-[#0B131E]"
-                          : "bg-white/10 text-[#F3F0EA]"
+                          ? "text-[#0B131E]"
+                          : "text-slate-400"
                       }`}
                     >
-                      {platform.os === "windows" && <WindowsIcon size={18} />}
-                      {platform.os === "mac" && <AppleIcon size={18} />}
-                      {platform.os === "linux" && <LinuxIcon size={18} />}
-                    </div>
-                    <div className="text-left">
-                      <div className="flex items-center gap-1.5 leading-none">
-                        <span>{platform.label}</span>
-                        <DownloadIcon
-                          size={16}
-                          className="transition-transform group-hover:translate-y-0.5"
-                        />
-                      </div>
-                      <span
-                        className={`text-[11px] font-medium ${
-                          platform.available
-                            ? "text-[#0B131E]"
-                            : "text-slate-400"
-                        }`}
-                      >
-                        {platform.available
-                          ? `${platform.ext} • Free (${platform.badge.split("(")[1] || "139 MB)"}`
-                          : "In Development • Available Soon"}
-                      </span>
-                    </div>
-                  </a>
+                      {platform.available
+                        ? `${platform.ext} • Free (${platform.badge.split("(")[1] || "139 MB)"}`
+                        : "In Development • Available Soon"}
+                    </span>
+                  </div>
+                </a>
 
+                <div className="flex items-center justify-center gap-2.5 sm:gap-3">
                   {/* Platform Selector Toggle Button */}
                   <button
                     type="button"
@@ -390,19 +379,10 @@ export function Hero({ downloads = 20 }: HeroProps) {
                   </motion.div>
                 )}
               </AnimatePresence>
-            </motion.div>
+            </div>
 
             {/* Social Proof & Trust Row (Lower z-index than CTA dropdown) */}
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.5,
-                delay: 0.22,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className="relative z-10 mt-6 space-y-4"
-            >
+            <div className="relative z-10 mt-6 space-y-4 animate-lp-rise rise-delay-2">
               <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-2 gap-y-1 text-xs font-medium text-slate-400">
                 <span className="flex h-2 w-2 rounded-full bg-[#6EE7B7]" />
                 <span>
@@ -431,20 +411,11 @@ export function Hero({ downloads = 20 }: HeroProps) {
                   <span>Multi-bank isolated</span>
                 </div>
               </div>
-            </motion.div>
+            </div>
           </div>
 
           {/* RIGHT COLUMN: Smartphone & Desktop Vault Card */}
-          <motion.div
-            initial={{ opacity: 0, y: 24, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{
-              duration: 0.6,
-              delay: 0.16,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-            className="lg:col-span-6 relative z-10 flex flex-col items-center justify-center"
-          >
+          <div className="lg:col-span-6 relative z-10 flex flex-col items-center justify-center animate-lp-rise rise-delay-2">
             <div className="relative w-full max-w-[490px] flex items-center justify-center lg:justify-end py-4">
               {/* Desktop Window Card */}
               <div className="hidden sm:block absolute left-0 top-10 w-[290px] rounded-2xl border border-[#223349] bg-[#121E2D] p-4 shadow-2xl translate-y-6 scale-95">
@@ -573,7 +544,7 @@ export function Hero({ downloads = 20 }: HeroProps) {
                 </div>
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>
