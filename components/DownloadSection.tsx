@@ -131,11 +131,11 @@ export function DownloadSection({ downloads = 20 }: DownloadSectionProps) {
             return (
               <motion.div
                 key={idx}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-40px" }}
+                viewport={{ once: true, margin: "80px 0px" }}
                 whileHover={{ y: -4 }}
-                transition={{ duration: 0.42, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.32, delay: idx * 0.05, ease: [0.22, 1, 0.36, 1] }}
                 className={`relative flex flex-col justify-between rounded-2xl border p-7 transition-colors duration-300 ${
                   p.available
                     ? "border-[#C8795A]/35 bg-gradient-to-b from-[#162436] to-[#121E2D] shadow-xl shadow-[#C8795A]/5 hover:border-[#C8795A]/60 hover:shadow-2xl hover:shadow-[#C8795A]/10"
@@ -276,10 +276,10 @@ export function DownloadSection({ downloads = 20 }: DownloadSectionProps) {
                 ].map((item, sIdx) => (
                   <motion.div
                     key={item.step}
-                    initial={{ opacity: 0, y: 12 }}
+                    initial={{ opacity: 0, y: 10 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: "-40px" }}
-                    transition={{ duration: 0.38, delay: sIdx * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                    viewport={{ once: true, margin: "80px 0px" }}
+                    transition={{ duration: 0.3, delay: sIdx * 0.05, ease: [0.22, 1, 0.36, 1] }}
                     className="rounded-xl border border-[#223349] bg-[#0B131E]/60 p-3.5"
                   >
                     <div className={`text-xs font-semibold ${item.accent}`}>{item.step}</div>
@@ -326,10 +326,10 @@ export function DownloadSection({ downloads = 20 }: DownloadSectionProps) {
 
             {/* Right Column: Mobile App UI Preview Mockup */}
             <motion.div
-              initial={{ opacity: 0, y: 20, scale: 0.97 }}
+              initial={{ opacity: 0, y: 12, scale: 0.98 }}
               whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+              viewport={{ once: true, margin: "80px 0px" }}
+              transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
               className="lg:col-span-5 flex justify-center"
             >
               <div className="relative w-full max-w-67.5 rounded-[2.4rem] border-[6px] border-[#223349] bg-[#091019] p-3.5 shadow-2xl shadow-black/70">
