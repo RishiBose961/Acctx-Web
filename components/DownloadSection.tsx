@@ -243,7 +243,7 @@ export function DownloadSection({ downloads = 20 }: DownloadSectionProps) {
                   Optional Companion • Android
                 </span>
                 <span className="rounded bg-[#6EE7B7]/12 border border-[#6EE7B7]/30 px-2.5 py-0.5 text-xs font-mono font-bold text-[#6EE7B7]">
-                  v1.0.1 (Latest)
+                  v1.0.2 (Latest)
                 </span>
                 <span className="text-xs text-slate-400">Android (.apk) • 118 MB</span>
               </div>
@@ -293,7 +293,7 @@ export function DownloadSection({ downloads = 20 }: DownloadSectionProps) {
               {/* Store-style Download CTA + Release Notes */}
               <div className="mt-7 flex flex-wrap items-center gap-4">
                 <motion.a
-                  href="https://github.com/RishiBose961/Acctx-Mobile/releases/download/Acctxm101/application-72b161e5-8ea1-471b-b02a-1ed17371222a.apk"
+                  href="https://github.com/RishiBose961/Acctx-Mobile/releases/download/Acctxm102/application-3fda5aa6-4cb6-434e-ba15-9ae1caa35ebd.apk"
                   target="_blank"
                   rel="noopener noreferrer"
                   whileHover={{ scale: 1.02 }}
@@ -313,7 +313,7 @@ export function DownloadSection({ downloads = 20 }: DownloadSectionProps) {
                 </motion.a>
 
                 <a
-                  href="https://github.com/RishiBose961/Acctx-Mobile/releases/tag/Acctxm101"
+                  href="https://github.com/RishiBose961/Acctx-Mobile/releases/tag/Acctxm102"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-xl border border-[#223349] bg-[#0B131E]/70 px-4 py-3 text-xs font-semibold text-slate-200 transition-colors hover:border-[#C8795A]/40 hover:bg-[#162436]"
