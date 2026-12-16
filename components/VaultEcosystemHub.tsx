@@ -195,7 +195,7 @@ export function VaultEcosystemHub() {
             Every account, bill &amp; insight under one lock.
           </h2>
           <p className="mt-4 text-sm sm:text-base text-slate-400">
-            Pick an island or a chip below to explore what Acctx runs locally on your machine — all live in v2.1.4.
+            Pick an island or a chip below to explore what Acctx runs locally on your machine — all live in v2.1.6.
           </p>
         </div>
 

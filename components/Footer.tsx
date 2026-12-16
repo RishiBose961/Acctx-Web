@@ -15,7 +15,7 @@ export function Footer() {
                 Acctx
               </span>
               <span className="rounded bg-[#121E2D] border border-[#223349] px-1.5 py-0.5 text-[10px] font-mono text-slate-300">
-                v2.1.4
+                v2.1.6
               </span>
             </div>
             <p className="mt-3 text-xs leading-relaxed text-slate-400">

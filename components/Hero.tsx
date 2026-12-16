@@ -47,11 +47,11 @@ export function Hero({ downloads = 20 }: HeroProps) {
     os: "windows",
     label: "Download for Windows",
     ext: "Windows 10 / 11 (64-bit)",
-    filename: "Acctx-Windows-2.1.4-Setup.exe",
-    badge: "v2.1.4 (139 MB)",
+    filename: "Acctx-Windows-2.1.6-Setup.exe",
+    badge: "v2.1.6 (143 MB)",
     available: true,
     downloadUrl:
-      "https://github.com/RishiBose961/Acctx-Web/releases/download/Acctx214/Acctx-Windows-2.1.4-Setup.exe",
+      "https://github.com/RishiBose961/Acctx-Web/releases/download/Acctx216/Acctx-Windows-2.1.6-Setup.exe",
   });
   const [dropdownOpen, setDropdownOpen] = useState(false);
 
@@ -66,33 +66,33 @@ export function Hero({ downloads = 20 }: HeroProps) {
         os: "windows",
         label: "Download for Windows",
         ext: "Windows 10 / 11 (64-bit)",
-        filename: "Acctx-Windows-2.1.4-Setup.exe",
-        badge: "v2.1.4 (139 MB)",
+        filename: "Acctx-Windows-2.1.6-Setup.exe",
+        badge: "v2.1.6 (143 MB)",
         available: true,
         downloadUrl:
-          "https://github.com/RishiBose961/Acctx-Web/releases/download/Acctx214/Acctx-Windows-2.1.4-Setup.exe",
+          "https://github.com/RishiBose961/Acctx-Web/releases/download/Acctx216/Acctx-Windows-2.1.6-Setup.exe",
       });
     } else if (os === "mac") {
       setPlatform({
         os: "mac",
         label: "Download for macOS",
         ext: "macOS 12+ (Apple Silicon & Intel)",
-        filename: "Acctx-Mac-2.1.4-Installer.dmg",
-        badge: "v2.1.4 (177 MB)",
+        filename: "Acctx-Mac-2.1.6-Installer.dmg",
+        badge: "v2.1.6 (182 MB)",
         available: true,
         downloadUrl:
-          "https://github.com/RishiBose961/Acctx-Web/releases/download/Acctx214/Acctx-Mac-2.1.4-Installer.dmg",
+          "https://github.com/RishiBose961/Acctx-Web/releases/download/Acctx216/Acctx-Mac-2.1.6-Installer.dmg",
       });
     } else {
       setPlatform({
         os: "linux",
         label: "Download for Linux",
         ext: "Ubuntu, Debian, Fedora, Arch",
-        filename: "Acctx-Linux-2.1.4.AppImage",
-        badge: "v2.1.4 (194 MB)",
+        filename: "Acctx-Linux-2.1.6.AppImage",
+        badge: "v2.1.6 (200 MB)",
         available: true,
         downloadUrl:
-          "https://github.com/RishiBose961/Acctx-Web/releases/download/Acctx214/Acctx-Linux-2.1.4.AppImage",
+          "https://github.com/RishiBose961/Acctx-Web/releases/download/Acctx216/Acctx-Linux-2.1.6.AppImage",
       });
     }
     setDropdownOpen(false);
@@ -192,7 +192,7 @@ export function Hero({ downloads = 20 }: HeroProps) {
               <div className="inline-flex items-center gap-2 rounded-full border border-[#C8795A]/30 bg-[#C8795A]/12 px-4 py-1.5 text-xs font-medium text-[#E09A7E] mb-6">
                 <span className="flex h-2 w-2 rounded-full bg-[#C8795A]" />
                 <SparklesIcon size={14} />
-                <span>Acctx v2.1.4 — A quiet home for your finances</span>
+                <span>Acctx v2.1.6 — A quiet home for your finances</span>
               </div>
 
               <h1 className="text-4xl font-extrabold tracking-tight text-[#F3F0EA] sm:text-5xl xl:text-6xl leading-[1.08]">
@@ -257,7 +257,7 @@ export function Hero({ downloads = 20 }: HeroProps) {
                       }`}
                     >
                       {platform.available
-                        ? `${platform.ext} • Free (${platform.badge.split("(")[1] || "139 MB)"}`
+                        ? `${platform.ext} • Free (${platform.badge.split("(")[1] || "143 MB)"}`
                         : "In Development • Available Soon"}
                     </span>
                   </div>
@@ -325,7 +325,7 @@ export function Hero({ downloads = 20 }: HeroProps) {
                             )}
                           </div>
                           <div className="text-[10px] text-slate-400 truncate">
-                            .exe • 139 MB
+                            .exe • 143 MB
                           </div>
                         </div>
                       </button>
@@ -348,7 +348,7 @@ export function Hero({ downloads = 20 }: HeroProps) {
                             )}
                           </div>
                           <div className="text-[10px] text-slate-400 truncate">
-                            .dmg • 177 MB
+                            .dmg • 182 MB
                           </div>
                         </div>
                       </button>
@@ -371,7 +371,7 @@ export function Hero({ downloads = 20 }: HeroProps) {
                             )}
                           </div>
                           <div className="text-[10px] text-slate-400 truncate">
-                            .AppImage • 194 MB
+                            .AppImage • 200 MB
                           </div>
                         </div>
                       </button>
